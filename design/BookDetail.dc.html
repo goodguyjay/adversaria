@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crime and Punishment — adversaria</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  @font-face { font-family: 'Selawik'; src: url('/_blob/b5d18dc6bb354e49b463b564847c7f3a') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Selawik'; src: url('/_blob/c442aa65b4cc802230d520eafafef31e') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+  body { margin: 0; font-family: 'Selawik', 'Segoe UI', system-ui, sans-serif; }
+  a { text-decoration: none; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-thumb { background: #343945; border-radius: 4px; }
+  .sidebar-rail { position: relative; }
+  .collapse-btn { position: absolute; top: 28px; right: -14px; width: 28px; height: 28px; border-radius: 50%; background: #1a1c22; border: 1px solid #2d323c; color: #9a9890; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.15s ease; cursor: pointer; z-index: 5; }
+  .sidebar-rail:hover .collapse-btn, .collapse-btn:focus-visible { opacity: 1; }
+</style>
+</helmet>
+<div style="display: flex; flex-direction: column; min-height: 1040px; background: #15171c; color: #e9e6df;">
+
+  <div style="flex: 0 0 40px; display: flex; align-items: center; background: #1a1c22; border-bottom: 1px solid #2d323c;">
+    <span style="padding-left: 16px; font-weight: 700; font-size: 13px; color: {{accent}};">adversaria</span>
+    <div style="flex: 1 1 auto;"></div>
+    <button type="button" aria-label="minimize" style="width: 46px; height: 40px; background: none; border: none; color: #83817a; font-size: 14px; cursor: pointer;">&#x2013;</button>
+    <button type="button" aria-label="maximize" style="width: 46px; height: 40px; background: none; border: none; color: #83817a; font-size: 11px; cursor: pointer;">&#x25A1;</button>
+    <button type="button" aria-label="close" style="width: 46px; height: 40px; background: none; border: none; color: #83817a; font-size: 14px; cursor: pointer;">&#x2715;</button>
+  </div>
+
+  <div style="flex: 1 1 auto; display: flex; flex-wrap: wrap;">
+
+    <div class="sidebar-rail" style="flex: 0 0 {{sidebarWidth}}; min-width: {{sidebarWidth}}; box-sizing: border-box; padding: {{sidebarPadding}}; display: flex; flex-direction: column; gap: 24px; background: #1a1c22; border-right: 1px solid #2d323c;">
+
+      <sc-if value="{{expanded}}">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
+          <span style="font-size: 15px; font-weight: 600; line-height: 1.35; color: #e9e6df;">{{greetingText}}</span>
+          <button type="button" onClick="{{openSettings}}" aria-label="settings" title="settings" style="flex-shrink: 0; width: 26px; height: 26px; background: none; border: 1px solid #2d323c; border-radius: 6px; color: #9a9890; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 13a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V19a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H5a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H11a1.7 1.7 0 0 0 1-1.6V5a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V11a1.7 1.7 0 0 0 1.6 1H19a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.6 1z"></path></svg>
+          </button>
+        </div>
+      </sc-if>
+      <sc-if value="{{collapsed}}">
+        <div style="display: flex; align-items: center; justify-content: center;">
+          <span aria-label="{{displayName}}" style="font-weight: 700; font-size: 16px; color: {{accent}};">{{initial}}</span>
+        </div>
+      </sc-if>
+
+      <button type="button" class="collapse-btn" onClick="{{toggleCollapse}}" aria-label="{{collapseLabel}}" title="{{collapseLabel}}">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{collapseIconTransform}};"><path d="M15 6l-6 6 6 6"></path></svg>
+      </button>
+
+      <nav style="display: flex; flex-direction: column; gap: 4px; margin: 0 -12px;" aria-label="main navigation">
+        <a href="Main.dc.html" title="library" style="display: flex; align-items: center; justify-content: {{navJustify}}; gap: 10px; padding: 10px 12px; border-radius: 8px; color: #c7c4bb; font-size: 14px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M4 5.5c2-1 5-1 8 0v13c-3-1-6-1-8 0z"></path><path d="M20 5.5c-2-1-5-1-8 0v13c3-1 6-1 8 0z"></path></svg>
+          <sc-if value="{{expanded}}"><span>library</span></sc-if>
+        </a>
+        <a href="Graph.dc.html" title="authors" style="display: flex; align-items: center; justify-content: {{navJustify}}; gap: 10px; padding: 10px 12px; border-radius: 8px; color: #c7c4bb; font-size: 14px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.5 20c1-4 4-6 6.5-6s5.5 2 6.5 6"></path></svg>
+          <sc-if value="{{expanded}}"><span>authors</span></sc-if>
+        </a>
+        <a href="Graph.dc.html" title="graph" style="display: flex; align-items: center; justify-content: {{navJustify}}; gap: 10px; padding: 10px 12px; border-radius: 8px; color: #c7c4bb; font-size: 14px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex-shrink: 0;"><circle cx="6" cy="18" r="2"></circle><circle cx="12" cy="6" r="2"></circle><circle cx="18" cy="16" r="2"></circle><path d="M7.6 16.8 10.6 7.6M13.4 7.8 16.6 14.6"></path></svg>
+          <sc-if value="{{expanded}}"><span>graph</span></sc-if>
+        </a>
+        <a href="ThemeDirections.dc.html" title="themes" style="display: flex; align-items: center; justify-content: {{navJustify}}; gap: 10px; padding: 10px 12px; border-radius: 8px; color: #c7c4bb; font-size: 14px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex-shrink: 0;"><path d="M12 4a8 8 0 1 0 0 16c1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.3-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a4 4 0 0 0 4-4c0-3.9-3.6-6-8-6z"></path><circle cx="8.3" cy="10.5" r="0.9" fill="currentColor" stroke="none"></circle><circle cx="12" cy="8" r="0.9" fill="currentColor" stroke="none"></circle><circle cx="15.5" cy="10.3" r="0.9" fill="currentColor" stroke="none"></circle></svg>
+          <sc-if value="{{expanded}}"><span>themes</span></sc-if>
+        </a>
+      </nav>
+    </div>
+
+    <div style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 48px; display: flex; flex-direction: column; gap: 28px;">
+
+      <a href="Main.dc.html" style="color: #9a9890; font-size: 13px;">&larr; library</a>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 40px;">
+
+        <div style="flex: 0 0 240px; display: flex; flex-direction: column; gap: 18px;">
+          <div style="width: 240px; aspect-ratio: 2 / 3; border-radius: 12px; border: 1px solid #2d323c; background: linear-gradient(150deg, #5b4636, #2e241c);"></div>
+          <dl style="margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
+            <div>
+              <dt style="color: #83817a; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;">author</dt>
+              <dd style="margin: 2px 0 0;">Fyodor Dostoevsky &middot; Russia</dd>
+            </div>
+            <div>
+              <dt style="color: #83817a; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;">original language</dt>
+              <dd style="margin: 2px 0 0; font-family: 'IBM Plex Mono', monospace;">russian</dd>
+            </div>
+            <div>
+              <dt style="color: #83817a; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;">edition read</dt>
+              <dd style="margin: 2px 0 0;">Penguin Classics &middot; trans. Constance Garnett</dd>
+            </div>
+            <div>
+              <dt style="color: #83817a; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;">style</dt>
+              <dd style="margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px;">
+                <span style="font-size: 11px; padding: 3px 9px; border-radius: 999px; background: #242830; border: 1px solid #2d323c;">philosophical fiction</span>
+                <span style="font-size: 11px; padding: 3px 9px; border-radius: 999px; background: #242830; border: 1px solid #2d323c;">existentialism</span>
+              </dd>
+            </div>
+          </dl>
+
+          <div style="border-top: 1px solid #2d323c; padding-top: 16px; display: flex; flex-direction: column; gap: 10px;">
+            <span style="font-size: 11px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">reading status</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <sc-for list="{{statuses}}" as="s" hint-placeholder-count="4">
+                <button type="button" onClick="{{s.pick}}" style="{{s.chipStyle}} border-radius: 999px; padding: 5px 11px; font-size: 11px; cursor: pointer; font-family: inherit;">{{s.label}}</button>
+              </sc-for>
+            </div>
+
+            <sc-if value="{{datesDisplay}}">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                <div style="display: flex; gap: 18px; font-size: 12px;">
+                  <div>
+                    <div style="color: #83817a; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;">started</div>
+                    <div>{{startedValue}}</div>
+                  </div>
+                  <sc-if value="{{showFinished}}">
+                    <div>
+                      <div style="color: #83817a; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;">finished</div>
+                      <div>{{finishedValue}}</div>
+                    </div>
+                  </sc-if>
+                </div>
+                <button type="button" onClick="{{toggleDatesEdit}}" aria-label="edit dates" title="edit dates" style="flex-shrink: 0; width: 26px; height: 26px; background: none; border: 1px solid #2d323c; border-radius: 6px; color: #9a9890; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+                </button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{datesEditing}}">
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <div style="flex: 1 1 90px; display: flex; flex-direction: column; gap: 3px;">
+                  <label for="startedAt" style="font-size: 10px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">started</label>
+                  <input id="startedAt" type="text" value="Feb 2026" placeholder="e.g. Feb 2026" style="box-sizing: border-box; width: 100%; background: #1c1f26; border: 1px solid #2d323c; border-radius: 6px; padding: 7px 10px; color: #e9e6df; font-size: 12px; font-family: inherit;">
+                </div>
+                <sc-if value="{{showFinished}}">
+                  <div style="flex: 1 1 90px; display: flex; flex-direction: column; gap: 3px;">
+                    <label for="finishedAt" style="font-size: 10px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">finished</label>
+                    <input id="finishedAt" type="text" value="Mar 2026" placeholder="e.g. Mar 2026" style="box-sizing: border-box; width: 100%; background: #1c1f26; border: 1px solid #2d323c; border-radius: 6px; padding: 7px 10px; color: #e9e6df; font-size: 12px; font-family: inherit;">
+                  </div>
+                </sc-if>
+              </div>
+              <button type="button" onClick="{{toggleDatesEdit}}" style="align-self: flex-start; background: {{accent}}; color: #1c1006; border: none; border-radius: 6px; padding: 6px 14px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit;">done</button>
+            </sc-if>
+
+            <sc-if value="{{showReason}}">
+              <div style="display: flex; flex-direction: column; gap: 3px;">
+                <label for="dropReason" style="font-size: 10px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">why you stopped</label>
+                <textarea id="dropReason" rows="2" placeholder="what made you put it down?" style="box-sizing: border-box; width: 100%; background: #1c1f26; border: 1px solid #2d323c; border-radius: 6px; padding: 7px 10px; color: #e9e6df; font-size: 12px; resize: vertical; font-family: inherit;"></textarea>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ratingDisplay}}">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                <div style="font-size: 12px;">
+                  <div style="color: #83817a; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;">rating</div>
+                  <div>{{ratingText}}</div>
+                </div>
+                <button type="button" onClick="{{toggleRatingEdit}}" aria-label="edit rating" title="edit rating" style="flex-shrink: 0; width: 26px; height: 26px; background: none; border: 1px solid #2d323c; border-radius: 6px; color: #9a9890; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+                </button>
+              </div>
+            </sc-if>
+            <sc-if value="{{ratingEditing}}">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <label for="rating" style="font-size: 10px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">rating (0&ndash;10, optional)</label>
+                <input id="rating" type="number" min="0" max="10" value="9" style="box-sizing: border-box; width: 52px; background: #1c1f26; border: 1px solid #2d323c; border-radius: 6px; padding: 5px 8px; color: #e9e6df; font-size: 12px; font-family: 'IBM Plex Mono', monospace;">
+              </div>
+              <button type="button" onClick="{{toggleRatingEdit}}" style="align-self: flex-start; background: {{accent}}; color: #1c1006; border: none; border-radius: 6px; padding: 6px 14px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit;">done</button>
+            </sc-if>
+          </div>
+        </div>
+
+        <div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+
+          <div>
+            <h1 style="margin: 0 0 4px; font-weight: 700; font-size: 26px;">Crime and Punishment</h1>
+            <span style="font-size: 14px; color: #9a9890;">Fyodor Dostoevsky</span>
+          </div>
+
+          <div style="display: flex; gap: 4px; border-bottom: 1px solid #2d323c;">
+            <button type="button" style="background: none; border: none; color: #e9e6df; font-size: 13px; font-weight: 700; padding: 10px 4px; border-bottom: 2px solid {{accent}}; font-family: inherit;">annotations</button>
+            <button type="button" style="background: none; border: none; color: #83817a; font-size: 13px; padding: 10px 4px; margin-left: 20px; font-family: inherit;">connections</button>
+          </div>
+
+          <button type="button" onClick="{{toggleComposer}}" style="align-self: flex-start; display: flex; align-items: center; gap: 8px; background: {{composerToggleBg}}; color: {{composerToggleColor}}; border: 1px solid {{composerToggleBorder}}; border-radius: 8px; padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">{{composerButtonLabel}}</button>
+
+          <sc-if value="{{composerOpen}}">
+            <div style="background: #1c1f26; border: 1px solid #2d323c; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <div style="flex: 2 1 160px; display: flex; flex-direction: column; gap: 4px;">
+                  <label for="noteTitle" style="font-size: 10px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">title (optional)</label>
+                  <input id="noteTitle" type="text" placeholder="e.g. Raskolnikov's rationalization" style="box-sizing: border-box; width: 100%; background: #15171c; border: 1px solid #2d323c; border-radius: 6px; padding: 8px 10px; color: #e9e6df; font-size: 13px; font-family: inherit;">
+                </div>
+                <div style="flex: 1 1 120px; display: flex; flex-direction: column; gap: 4px;">
+                  <label for="noteLabel" style="font-size: 10px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">label</label>
+                  <input id="noteLabel" type="text" placeholder="insight, quote..." style="box-sizing: border-box; width: 100%; background: #15171c; border: 1px solid #2d323c; border-radius: 6px; padding: 8px 10px; color: #e9e6df; font-size: 13px; font-family: inherit;">
+                </div>
+                <div style="flex: 0 0 64px; display: flex; flex-direction: column; gap: 4px;">
+                  <label for="notePage" style="font-size: 10px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">page</label>
+                  <input id="notePage" type="text" placeholder="p." style="box-sizing: border-box; width: 100%; background: #15171c; border: 1px solid #2d323c; border-radius: 6px; padding: 8px 10px; color: #e9e6df; font-size: 13px; font-family: 'IBM Plex Mono', monospace;">
+                </div>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <span style="font-size: 10px; color: #6f6d67; align-self: center;">suggested labels:</span>
+                <span style="font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1px solid #343945; color: #9a9890;">insight</span>
+                <span style="font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1px solid #343945; color: #9a9890;">cross-reference</span>
+                <span style="font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1px solid #343945; color: #9a9890;">question</span>
+              </div>
+              <label for="noteBody" style="font-size: 10px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">note</label>
+              <textarea id="noteBody" rows="3" placeholder="what caught your attention here?" style="box-sizing: border-box; width: 100%; background: #15171c; border: 1px solid #2d323c; border-radius: 6px; padding: 10px 12px; color: #e9e6df; font-size: 13px; resize: vertical; font-family: inherit;"></textarea>
+              <label for="noteQuote" style="font-size: 10px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">quote (optional)</label>
+              <textarea id="noteQuote" rows="2" placeholder="paste the exact line, if any" style="box-sizing: border-box; width: 100%; background: #15171c; border: 1px solid #2d323c; border-radius: 6px; padding: 10px 12px; color: #e9e6df; font-size: 13px; font-style: italic; resize: vertical; font-family: inherit;"></textarea>
+              <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                <button type="button" onClick="{{toggleComposer}}" style="background: none; color: #9a9890; border: 1px solid #2d323c; border-radius: 8px; padding: 9px 16px; font-size: 13px; cursor: pointer; font-family: inherit;">cancel</button>
+                <button type="button" onClick="{{toggleComposer}}" style="background: {{accent}}; color: #1c1006; border: none; border-radius: 8px; padding: 9px 18px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;">save</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <label for="noteSearch" style="font-size: 11px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">search annotations</label>
+            <input id="noteSearch" type="search" placeholder="label, text or title" style="box-sizing: border-box; width: 100%; background: #242830; border: 1px solid #2d323c; border-radius: 8px; padding: 8px 12px; color: #e9e6df; font-size: 13px; font-family: inherit;">
+          </div>
+
+          <div style="position: relative;">
+            <div style="max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 4px;">
+              <sc-for list="{{notes}}" as="note" hint-placeholder-count="5">
+                <button type="button" onClick="{{note.openMe}}" style="text-align: left; width: 100%; box-sizing: border-box; background: #1c1f26; border: 1px solid #2d323c; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; font-family: inherit; color: inherit;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                    <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
+                      <span style="flex-shrink: 0; font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1px solid #3c4452; color: #a9b4c2; text-transform: uppercase; letter-spacing: 0.03em;">{{note.label}}</span>
+                      <sc-if value="{{note.hasTitle}}">
+                        <strong style="font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{note.title}}</strong>
+                      </sc-if>
+                    </div>
+                    <div style="flex-shrink: 0; display: flex; gap: 10px; font-size: 11px; color: #83817a;">
+                      <span style="font-family: 'IBM Plex Mono', monospace;">p. {{note.page}}</span>
+                      <span>{{note.date}}</span>
+                    </div>
+                  </div>
+                  <sc-if value="{{note.hasNote}}">
+                    <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #d7d4cc;">{{note.note}}</p>
+                  </sc-if>
+                  <sc-if value="{{note.hasQuote}}">
+                    <blockquote style="margin: 0; padding-left: 12px; border-left: 3px solid {{accent}}; font-style: italic; font-size: 13px; line-height: 1.6; color: #d7d4cc;">&ldquo;{{note.quote}}&rdquo;</blockquote>
+                  </sc-if>
+                  <sc-if value="{{note.hasReplies}}">
+                    <span style="font-size: 11px; color: #83817a;">{{note.replyCount}} note{{note.replyPlural}} on this</span>
+                  </sc-if>
+                </button>
+              </sc-for>
+            </div>
+            <div style="position: absolute; left: 0; right: 4px; bottom: 0; height: 28px; background: linear-gradient(to bottom, rgba(21,23,28,0), rgba(21,23,28,0.9)); pointer-events: none;"></div>
+          </div>
+
+          <div style="background: #1c1f26; border: 1px solid #2d323c; border-radius: 10px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <svg width="72" height="48" viewBox="0 0 72 48" aria-hidden="true" style="flex-shrink: 0;">
+                <circle cx="16" cy="24" r="7" fill="{{accent}}"></circle>
+                <circle cx="44" cy="12" r="5" fill="#5a9e8f"></circle>
+                <circle cx="44" cy="36" r="5" fill="#8a7bd1"></circle>
+                <line x1="22" y1="22" x2="39" y2="14" stroke="#3a3e48" stroke-width="1.5"></line>
+                <line x1="22" y1="26" x2="39" y2="34" stroke="#3a3e48" stroke-width="1.5"></line>
+              </svg>
+              <span style="font-size: 13px; color: #c7c4bb;">connected to <strong>Russia</strong> and <strong>existentialism</strong></span>
+            </div>
+            <a href="Graph.dc.html" style="font-size: 13px; color: {{accent}};">view full graph &rarr;</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{hasOpenNote}}">
+    <div style="position: fixed; inset: 0; background: rgba(10,11,14,0.55); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 40px; box-sizing: border-box;">
+      <div style="width: 100%; max-width: 560px; max-height: 80vh; overflow-y: auto; background: #1c1f26; border: 1px solid #2d323c; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
+          <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+            <span style="flex-shrink: 0; font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1px solid #3c4452; color: #a9b4c2; text-transform: uppercase; letter-spacing: 0.03em;">{{openNote.label}}</span>
+            <sc-if value="{{openNote.hasTitle}}"><strong style="font-size: 17px;">{{openNote.title}}</strong></sc-if>
+          </div>
+          <div style="display: flex; gap: 6px; flex-shrink: 0;">
+            <button type="button" onClick="{{toggleEditOpenNote}}" aria-label="edit" title="edit" style="width: 28px; height: 28px; background: none; border: 1px solid #2d323c; border-radius: 6px; color: #9a9890; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+            </button>
+            <button type="button" onClick="{{closeNote}}" aria-label="delete" title="delete" style="width: 28px; height: 28px; background: none; border: 1px solid #2d323c; border-radius: 6px; color: #9a9890; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M6 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"></path><path d="M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"></path></svg>
+            </button>
+            <button type="button" onClick="{{closeNote}}" aria-label="close" style="width: 28px; height: 28px; background: none; border: none; color: #83817a; font-size: 16px; cursor: pointer;">&#x2715;</button>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; font-size: 11px; color: #83817a;">
+          <span style="font-family: 'IBM Plex Mono', monospace;">p. {{openNote.page}}</span>
+          <span>{{openNote.date}}</span>
+        </div>
+
+        <sc-if value="{{viewingOpenNote}}">
+          <sc-if value="{{openNote.hasNote}}"><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #d7d4cc;">{{openNote.note}}</p></sc-if>
+          <sc-if value="{{openNote.hasQuote}}"><blockquote style="margin: 0; padding-left: 12px; border-left: 3px solid {{accent}}; font-style: italic; font-size: 14px; line-height: 1.6; color: #d7d4cc;">&ldquo;{{openNote.quote}}&rdquo;</blockquote></sc-if>
+        </sc-if>
+
+        <sc-if value="{{editingOpenNote}}">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <div style="flex: 2 1 160px; display: flex; flex-direction: column; gap: 4px;">
+                <label style="font-size: 10px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">title</label>
+                <input type="text" value="{{openNote.title}}" style="box-sizing: border-box; width: 100%; background: #15171c; border: 1px solid #2d323c; border-radius: 6px; padding: 8px 10px; color: #e9e6df; font-size: 13px; font-family: inherit;">
+              </div>
+              <div style="flex: 1 1 100px; display: flex; flex-direction: column; gap: 4px;">
+                <label style="font-size: 10px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">label</label>
+                <input type="text" value="{{openNote.label}}" style="box-sizing: border-box; width: 100%; background: #15171c; border: 1px solid #2d323c; border-radius: 6px; padding: 8px 10px; color: #e9e6df; font-size: 13px; font-family: inherit;">
+              </div>
+              <div style="flex: 0 0 64px; display: flex; flex-direction: column; gap: 4px;">
+                <label style="font-size: 10px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">page</label>
+                <input type="text" value="{{openNote.page}}" style="box-sizing: border-box; width: 100%; background: #15171c; border: 1px solid #2d323c; border-radius: 6px; padding: 8px 10px; color: #e9e6df; font-size: 13px; font-family: 'IBM Plex Mono', monospace;">
+              </div>
+            </div>
+            <label style="font-size: 10px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">note</label>
+            <textarea rows="3" style="box-sizing: border-box; width: 100%; background: #15171c; border: 1px solid #2d323c; border-radius: 6px; padding: 10px 12px; color: #e9e6df; font-size: 13px; resize: vertical; font-family: inherit;">{{openNote.note}}</textarea>
+            <label style="font-size: 10px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">quote</label>
+            <textarea rows="2" style="box-sizing: border-box; width: 100%; background: #15171c; border: 1px solid #2d323c; border-radius: 6px; padding: 10px 12px; color: #e9e6df; font-size: 13px; font-style: italic; resize: vertical; font-family: inherit;">{{openNote.quote}}</textarea>
+            <div style="display: flex; justify-content: flex-end; gap: 8px;">
+              <button type="button" onClick="{{toggleEditOpenNote}}" style="background: none; color: #9a9890; border: 1px solid #2d323c; border-radius: 8px; padding: 8px 14px; font-size: 13px; cursor: pointer; font-family: inherit;">cancel</button>
+              <button type="button" onClick="{{toggleEditOpenNote}}" style="background: {{accent}}; color: #1c1006; border: none; border-radius: 8px; padding: 8px 16px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;">save</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <div style="border-top: 1px solid #2d323c; padding-top: 16px; display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 11px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">notes on this note</span>
+          <sc-for list="{{openNote.replies}}" as="reply" hint-placeholder-count="1">
+            <div style="background: #15171c; border: 1px solid #2d323c; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px;">
+              <span style="align-self: flex-start; font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1px solid #3c4452; color: #a9b4c2;">{{reply.label}}</span>
+              <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #d7d4cc;">{{reply.text}}</p>
+            </div>
+          </sc-for>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <textarea rows="2" placeholder="add a note on this note" style="box-sizing: border-box; width: 100%; background: #15171c; border: 1px solid #2d323c; border-radius: 6px; padding: 8px 10px; color: #e9e6df; font-size: 13px; resize: vertical; font-family: inherit;"></textarea>
+            <button type="button" style="align-self: flex-end; background: {{accent}}; color: #1c1006; border: none; border-radius: 8px; padding: 7px 14px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{settingsOpen}}">
+    <div style="position: fixed; inset: 0; background: rgba(10,11,14,0.55); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 60; padding: 40px; box-sizing: border-box;">
+      <div style="width: 100%; max-width: 420px; background: #1c1f26; border: 1px solid #2d323c; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <strong style="font-size: 16px;">settings</strong>
+          <button type="button" onClick="{{closeSettings}}" aria-label="close" style="background: none; border: none; color: #83817a; font-size: 16px; cursor: pointer;">&#x2715;</button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <label for="userName" style="font-size: 11px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">your name (optional)</label>
+          <input id="userName" type="text" value="{{userNameValue}}" onChange="{{updateName}}" placeholder="anonymous" style="box-sizing: border-box; width: 100%; background: #15171c; border: 1px solid #2d323c; border-radius: 6px; padding: 9px 12px; color: #e9e6df; font-size: 13px; font-family: inherit;">
+        </div>
+        <div style="border-top: 1px solid #2d323c; padding-top: 16px; display: flex; flex-direction: column; gap: 10px;">
+          <button type="button" disabled style="text-align: left; background: none; border: 1px solid #2d323c; border-radius: 8px; padding: 9px 14px; font-size: 13px; color: #565a63; cursor: not-allowed; font-family: inherit;">export workspace</button>
+          <button type="button" disabled style="text-align: left; background: none; border: 1px solid #2d323c; border-radius: 8px; padding: 9px 14px; font-size: 13px; color: #565a63; cursor: not-allowed; font-family: inherit;">import workspace</button>
+          <button type="button" disabled style="text-align: left; background: none; border: 1px solid #2d323c; border-radius: 8px; padding: 9px 14px; font-size: 13px; color: #565a63; cursor: not-allowed; font-family: inherit;">export to markdown</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#cf8a5f","options":["#cf8a5f","#5a9e8f","#8a7bd1","#c9a227"]}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#cf8a5f';
+
+    const collapsed = this.state.collapsed === true;
+    const expanded = !collapsed;
+    const sidebarWidth = collapsed ? '72px' : '240px';
+    const sidebarPadding = collapsed ? '24px 16px' : '32px 24px';
+    const navJustify = collapsed ? 'center' : 'flex-start';
+    const collapseLabel = collapsed ? 'expand sidebar' : 'collapse sidebar';
+    const collapseIconTransform = collapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+    const toggleCollapse = () => this.setState({ collapsed: !collapsed });
+
+    const userNameValue = this.state.userName || '';
+    const updateName = (e) => this.setState({ userName: e.target.value });
+    const displayName = userNameValue.trim() ? userNameValue.trim() : 'Anonymous';
+    const initial = displayName.charAt(0).toUpperCase();
+    const settingsOpen = this.state.settingsOpen === true;
+    const openSettings = () => this.setState({ settingsOpen: true });
+    const closeSettings = () => this.setState({ settingsOpen: false });
+
+    if (this._greetingKind === undefined) {
+      this._eggs = ['how did you get in here', 'less reading, more partying'];
+      this._softTemplates = ['What are you reading today, {name}?', 'Back for more, {name}?', 'Ready to pick up where you left off, {name}?'];
+      this._specificTemplates = ['So... did you finish The Unbearable Lightness of Being?', "Yeah, I wasn't a fan of The Trial either."];
+      const r = Math.random();
+      if (r < 0.01) { this._greetingKind = 'egg'; this._greetingIdx = Math.floor(Math.random() * this._eggs.length); }
+      else if (r < 0.5) { this._greetingKind = 'time'; }
+      else if (r < 0.8) { this._greetingKind = 'soft'; this._greetingIdx = Math.floor(Math.random() * this._softTemplates.length); }
+      else { this._greetingKind = 'specific'; this._greetingIdx = Math.floor(Math.random() * this._specificTemplates.length); }
+    }
+    const hour = new Date().getHours();
+    const period = hour < 12 ? 'morning' : (hour < 18 ? 'afternoon' : 'evening');
+    let greetingText;
+    if (this._greetingKind === 'egg') { greetingText = this._eggs[this._greetingIdx]; }
+    else if (this._greetingKind === 'time') { greetingText = 'Good ' + period + ', ' + displayName + '!'; }
+    else if (this._greetingKind === 'soft') { greetingText = this._softTemplates[this._greetingIdx].replace('{name}', displayName); }
+    else { greetingText = this._specificTemplates[this._greetingIdx]; }
+
+    const status = this.state.status || 'finished';
+    const activeChip = 'background:' + accent + '26;border:1px solid ' + accent + ';color:#e9e6df;';
+    const plainChip = 'background:transparent;border:1px solid #2d323c;color:#c7c4bb;';
+    const statuses = ['planned', 'reading', 'finished', 'abandoned'].map((key) => ({
+      key,
+      label: key,
+      chipStyle: key === status ? activeChip : plainChip,
+      pick: () => this.setState({ status: key, datesEditing: false })
+    }));
+    const showStarted = status === 'reading' || status === 'finished' || status === 'abandoned';
+    const showFinished = status === 'finished';
+    const showReason = status === 'abandoned';
+    const startedValue = 'Feb 2026';
+    const finishedValue = 'Mar 2026';
+    const datesEditing = showStarted && this.state.datesEditing === true;
+    const datesDisplay = showStarted && !datesEditing;
+    const toggleDatesEdit = () => this.setState({ datesEditing: !(this.state.datesEditing === true) });
+
+    const ratingValue = 9;
+    const ratingText = ratingValue + ' / 10';
+    const ratingEditing = this.state.ratingEditing === true;
+    const ratingDisplay = !ratingEditing;
+    const toggleRatingEdit = () => this.setState({ ratingEditing: !(this.state.ratingEditing === true) });
+
+    const composerOpen = this.state.composerOpen === true;
+    const toggleComposer = () => this.setState({ composerOpen: !composerOpen });
+    const composerButtonLabel = composerOpen ? '\u2212 close' : '+ new annotation';
+    const composerToggleBg = composerOpen ? 'transparent' : accent;
+    const composerToggleColor = composerOpen ? '#9a9890' : '#1c1006';
+    const composerToggleBorder = composerOpen ? '#2d323c' : accent;
+
+    const rawNotes = [
+      { title: "Raskolnikov's rationalization", label: 'insight', page: '82', date: 'Oct 3', note: "He rationalizes the crime before he even commits it — the guilt seems to build across chapters, not in one instant.", quote: '', replies: [{ label: 'cross-reference', text: 'Ties into the Porfiry interrogation note below too.' }] },
+      { title: '', label: 'cross-reference', page: '140', date: 'Oct 7', note: "Compare with Camus's absurd later: internal punishment vs. external meaninglessness.", quote: '', replies: [] },
+      { title: 'On guilt', label: 'quote', page: '310', date: 'Oct 14', note: '', quote: "the weight of what I've done follows me closer than my own shadow.", replies: [] },
+      { title: '', label: 'question', page: '365', date: 'Oct 19', note: "Is Porfiry's interrogation a game, or genuine curiosity about Raskolnikov's mind?", quote: '', replies: [] },
+      { title: 'On confession', label: 'insight', page: '405', date: 'Oct 21', note: 'This reframes confession as performance, not catharsis.', quote: 'confession, he thought, was not an unburdening but a kind of theater.', replies: [] }
+    ];
+    const notes = rawNotes.map((n, idx) => ({
+      ...n,
+      hasTitle: n.title.length > 0,
+      hasNote: n.note.length > 0,
+      hasQuote: n.quote.length > 0,
+      hasReplies: n.replies.length > 0,
+      replyCount: n.replies.length,
+      replyPlural: n.replies.length === 1 ? '' : 's',
+      openMe: () => this.setState({ openNoteIndex: idx, editingOpenNote: false })
+    }));
+
+    const openNoteIndex = this.state.openNoteIndex;
+    const hasOpenNote = openNoteIndex !== undefined && openNoteIndex !== null;
+    const openNote = hasOpenNote ? notes[openNoteIndex] : { title: '', label: '', page: '', date: '', note: '', quote: '', hasTitle: false, hasNote: false, hasQuote: false, replies: [] };
+    const closeNote = () => this.setState({ openNoteIndex: null, editingOpenNote: false });
+    const editingOpenNote = this.state.editingOpenNote === true;
+    const viewingOpenNote = !editingOpenNote;
+    const toggleEditOpenNote = () => this.setState({ editingOpenNote: !(this.state.editingOpenNote === true) });
+
+    return {
+      accent, collapsed, expanded, sidebarWidth, sidebarPadding, navJustify, collapseLabel, collapseIconTransform, toggleCollapse,
+      userNameValue, updateName, displayName, initial, settingsOpen, openSettings, closeSettings, greetingText,
+      statuses, showStarted, showFinished, showReason, startedValue, finishedValue, datesEditing, datesDisplay, toggleDatesEdit,
+      ratingText, ratingEditing, ratingDisplay, toggleRatingEdit,
+      composerOpen, toggleComposer, composerButtonLabel, composerToggleBg, composerToggleColor, composerToggleBorder,
+      notes, hasOpenNote, openNote, closeNote, editingOpenNote, viewingOpenNote, toggleEditOpenNote
+    };
+  }
+}
+</script>
+</body>
+</html>

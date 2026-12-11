@@ -1,0 +1,416 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Adversaria.App.ViewModels"
+    xmlns:ctl="using:Adversaria.App.Controls"
+    x:Class="Adversaria.App.Views.BookDetailView"
+    x:DataType="vm:BookDetailViewModel"
+>
+    <Grid>
+        <ScrollViewer Classes.blurred="{Binding Annotations.HasOpenNote}">
+            <StackPanel Margin="48" Spacing="28">
+                <Button
+                    Classes="link"
+                    HorizontalAlignment="Left"
+                    FontSize="14.5"
+                    Command="{Binding BackCommand}"
+                    Content="&#8592; library"
+                />
+
+                <Grid ColumnDefinitions="300,48,*">
+                    <!-- Left column: cover, metadata, reading status -->
+                    <StackPanel Grid.Column="0" Spacing="18">
+                        <Border
+                            Width="300"
+                            Height="450"
+                            CornerRadius="{DynamicResource RadiusCover}"
+                            ClipToBounds="True"
+                            BorderBrush="{DynamicResource LineBrush}"
+                            BorderThickness="1"
+                            Background="{Binding CoverFallback}"
+                        >
+                            <Image
+                                Source="{Binding Cover}"
+                                Stretch="UniformToFill"
+                                IsVisible="{Binding HasCover}"
+                            />
+                        </Border>
+                        <Button
+                            Classes="ghost"
+                            Padding="10,7"
+                            FontSize="12.5"
+                            HorizontalAlignment="Stretch"
+                            Content="change cover"
+                            Command="{Binding CoverPicker.ToggleCommand}"
+                        />
+
+                        <StackPanel Spacing="12">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="AUTHOR" Classes="label" />
+                                <TextBlock
+                                    Text="{Binding AuthorLine}"
+                                    FontSize="14.5"
+                                    TextWrapping="Wrap"
+                                />
+                            </StackPanel>
+                            <StackPanel Spacing="2" IsVisible="{Binding HasOriginalLanguage}">
+                                <TextBlock Text="ORIGINAL LANGUAGE" Classes="label" />
+                                <TextBlock
+                                    Text="{Binding OriginalLanguage}"
+                                    FontSize="14.5"
+                                    Classes="mono"
+                                />
+                            </StackPanel>
+                            <StackPanel Spacing="2" IsVisible="{Binding HasEdition}">
+                                <TextBlock Text="EDITION READ" Classes="label" />
+                                <TextBlock
+                                    Text="{Binding Edition}"
+                                    FontSize="14.5"
+                                    TextWrapping="Wrap"
+                                />
+                            </StackPanel>
+                            <StackPanel Spacing="4" IsVisible="{Binding HasStyles}">
+                                <TextBlock Text="STYLE" Classes="label" />
+                                <ItemsControl ItemsSource="{Binding Styles}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <Border Classes="pill" Margin="0,0,6,6">
+                                                <TextBlock Text="{Binding}" FontSize="12.5" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Border
+                            BorderBrush="{DynamicResource LineBrush}"
+                            BorderThickness="0,1,0,0"
+                            Padding="0,16,0,0"
+                        >
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="READING STATUS" Classes="label" />
+                                <ItemsControl ItemsSource="{Binding StatusChoices}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:StatusChoiceViewModel">
+                                            <Button
+                                                Classes="chip"
+                                                Classes.active="{Binding IsActive}"
+                                                Margin="0,0,6,6"
+                                                Padding="11,5"
+                                                FontSize="12.5"
+                                                Content="{Binding Label}"
+                                                Command="{Binding PickCommand}"
+                                            />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <!-- Dates: display with a pencil, edit behind the toggle -->
+                                <Grid
+                                    ColumnDefinitions="*,Auto"
+                                    IsVisible="{Binding ShowDatesDisplay}"
+                                >
+                                    <StackPanel
+                                        Orientation="Horizontal"
+                                        Spacing="18"
+                                        VerticalAlignment="Center"
+                                    >
+                                        <StackPanel>
+                                            <TextBlock Text="STARTED" Classes="label-sm" />
+                                            <TextBlock
+                                                Text="{Binding StartedText}"
+                                                FontSize="13.5"
+                                            />
+                                        </StackPanel>
+                                        <StackPanel IsVisible="{Binding ShowFinished}">
+                                            <TextBlock Text="FINISHED" Classes="label-sm" />
+                                            <TextBlock
+                                                Text="{Binding FinishedText}"
+                                                FontSize="13.5"
+                                            />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <Button
+                                        Grid.Column="1"
+                                        Classes="icon"
+                                        ToolTip.Tip="edit dates"
+                                        Command="{Binding ToggleDatesEditCommand}"
+                                    >
+                                        <ctl:Icon
+                                            Classes="ico-sm"
+                                            Data="{StaticResource IconPencil}"
+                                            Stroke="{Binding $parent[Button].Foreground}"
+                                        />
+                                    </Button>
+                                </Grid>
+                                <StackPanel Spacing="8" IsVisible="{Binding ShowDatesEditor}">
+                                    <Grid ColumnDefinitions="*,10,*">
+                                        <StackPanel Grid.Column="0" Spacing="3">
+                                            <TextBlock Text="STARTED" Classes="label-sm" />
+                                            <TextBox
+                                                Classes="deep"
+                                                Text="{Binding StartedInput}"
+                                                PlaceholderText="e.g. Feb 2026"
+                                            />
+                                        </StackPanel>
+                                        <StackPanel
+                                            Grid.Column="2"
+                                            Spacing="3"
+                                            IsVisible="{Binding ShowFinished}"
+                                        >
+                                            <TextBlock Text="FINISHED" Classes="label-sm" />
+                                            <TextBox
+                                                Classes="deep"
+                                                Text="{Binding FinishedInput}"
+                                                PlaceholderText="e.g. Mar 2026"
+                                            />
+                                        </StackPanel>
+                                    </Grid>
+                                    <TextBlock
+                                        Text="{Binding DatesError}"
+                                        FontSize="12.5"
+                                        TextWrapping="Wrap"
+                                        Foreground="{DynamicResource DangerBrush}"
+                                        IsVisible="{Binding DatesError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                    />
+                                    <Button
+                                        Classes="primary"
+                                        HorizontalAlignment="Left"
+                                        Padding="14,6"
+                                        FontSize="12.5"
+                                        Content="done"
+                                        Command="{Binding ToggleDatesEditCommand}"
+                                    />
+                                </StackPanel>
+
+                                <StackPanel Spacing="3" IsVisible="{Binding ShowReason}">
+                                    <TextBlock Text="WHY YOU STOPPED" Classes="label-sm" />
+                                    <TextBox
+                                        Classes="deep"
+                                        AcceptsReturn="True"
+                                        TextWrapping="Wrap"
+                                        MinHeight="56"
+                                        Text="{Binding AbandonedReason}"
+                                        PlaceholderText="what made you put it down?"
+                                    />
+                                </StackPanel>
+
+                                <!-- Rating -->
+                                <Grid
+                                    ColumnDefinitions="*,Auto"
+                                    IsVisible="{Binding ShowRatingDisplay}"
+                                >
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="RATING" Classes="label-sm" />
+                                        <TextBlock Text="{Binding RatingText}" FontSize="13.5" />
+                                    </StackPanel>
+                                    <Button
+                                        Grid.Column="1"
+                                        Classes="icon"
+                                        ToolTip.Tip="edit rating"
+                                        Command="{Binding ToggleRatingEditCommand}"
+                                    >
+                                        <ctl:Icon
+                                            Classes="ico-sm"
+                                            Data="{StaticResource IconPencil}"
+                                            Stroke="{Binding $parent[Button].Foreground}"
+                                        />
+                                    </Button>
+                                </Grid>
+                                <StackPanel Spacing="8" IsVisible="{Binding IsEditingRating}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock
+                                            Text="RATING (0&#8211;10, OPTIONAL)"
+                                            Classes="label-sm"
+                                            VerticalAlignment="Center"
+                                        />
+                                        <TextBox
+                                            Classes="deep mono"
+                                            Width="64"
+                                            Text="{Binding RatingInput}"
+                                        />
+                                    </StackPanel>
+                                    <TextBlock
+                                        Text="{Binding RatingError}"
+                                        FontSize="12.5"
+                                        TextWrapping="Wrap"
+                                        Foreground="{DynamicResource DangerBrush}"
+                                        IsVisible="{Binding RatingError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                    />
+                                    <Button
+                                        Classes="primary"
+                                        HorizontalAlignment="Left"
+                                        Padding="14,6"
+                                        FontSize="12.5"
+                                        Content="done"
+                                        Command="{Binding ToggleRatingEditCommand}"
+                                    />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Delete this book, behind a confirmation -->
+                        <Border
+                            BorderBrush="{DynamicResource LineBrush}"
+                            BorderThickness="0,1,0,0"
+                            Padding="0,16,0,0"
+                        >
+                            <StackPanel Spacing="10">
+                                <Button
+                                    Classes="danger"
+                                    HorizontalAlignment="Stretch"
+                                    Content="delete book"
+                                    IsVisible="{Binding !IsConfirmingDelete}"
+                                    Command="{Binding AskDeleteCommand}"
+                                />
+                                <StackPanel Spacing="10" IsVisible="{Binding IsConfirmingDelete}">
+                                    <TextBlock
+                                        Text="{Binding DeleteWarning}"
+                                        TextWrapping="Wrap"
+                                        FontSize="14.5"
+                                        LineHeight="21"
+                                    />
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Button
+                                            Classes="danger"
+                                            Content="delete"
+                                            Command="{Binding ConfirmDeleteCommand}"
+                                        />
+                                        <Button
+                                            Classes="ghost"
+                                            Padding="14,8"
+                                            Content="cancel"
+                                            Command="{Binding CancelDeleteCommand}"
+                                        />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Right column: title, tabs, annotations / connections -->
+                    <StackPanel Grid.Column="2" Spacing="20">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{Binding Title}" Classes="h2" TextWrapping="Wrap" />
+                            <TextBlock
+                                Text="{Binding AuthorName}"
+                                FontSize="15.5"
+                                Classes="muted"
+                            />
+                        </StackPanel>
+
+                        <ContentControl
+                            Content="{Binding CoverPicker}"
+                            IsVisible="{Binding CoverPicker.IsOpen}"
+                        />
+
+                        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1">
+                            <StackPanel Orientation="Horizontal" Spacing="20">
+                                <Button
+                                    Classes="tab"
+                                    Classes.active="{Binding IsAnnotationsTab}"
+                                    Content="annotations"
+                                    Command="{Binding ShowAnnotationsCommand}"
+                                />
+                                <Button
+                                    Classes="tab"
+                                    Classes.active="{Binding IsConnectionsTab}"
+                                    Content="connections"
+                                    Command="{Binding ShowConnectionsCommand}"
+                                />
+                            </StackPanel>
+                        </Border>
+
+                        <ContentControl
+                            Content="{Binding Annotations}"
+                            IsVisible="{Binding IsAnnotationsTab}"
+                        />
+
+                        <ContentControl
+                            Content="{Binding Connections}"
+                            IsVisible="{Binding IsConnectionsTab}"
+                        />
+
+                        <!-- Summary card with a link into the full graph -->
+                        <Border
+                            Classes="card"
+                            Padding="20,18"
+                            IsVisible="{Binding IsAnnotationsTab}"
+                        >
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                <Canvas Width="72" Height="48" VerticalAlignment="Center">
+                                    <Line
+                                        StartPoint="22,22"
+                                        EndPoint="39,14"
+                                        Stroke="{DynamicResource LineStrongBrush}"
+                                        StrokeThickness="1.5"
+                                    />
+                                    <Line
+                                        StartPoint="22,26"
+                                        EndPoint="39,34"
+                                        Stroke="{DynamicResource LineStrongBrush}"
+                                        StrokeThickness="1.5"
+                                    />
+                                    <Ellipse
+                                        Canvas.Left="9"
+                                        Canvas.Top="17"
+                                        Width="14"
+                                        Height="14"
+                                        Fill="{DynamicResource AccentBrush}"
+                                    />
+                                    <Ellipse
+                                        Canvas.Left="39"
+                                        Canvas.Top="7"
+                                        Width="10"
+                                        Height="10"
+                                        Fill="{DynamicResource NationalityBrush}"
+                                    />
+                                    <Ellipse
+                                        Canvas.Left="39"
+                                        Canvas.Top="31"
+                                        Width="10"
+                                        Height="10"
+                                        Fill="{DynamicResource StyleNodeBrush}"
+                                    />
+                                </Canvas>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock
+                                        Text="connected to"
+                                        FontSize="14.5"
+                                        Foreground="{DynamicResource TextSoftBrush}"
+                                    />
+                                    <TextBlock
+                                        Text="{Binding Connections.Summary}"
+                                        FontSize="14.5"
+                                        FontWeight="Bold"
+                                        TextWrapping="Wrap"
+                                    />
+                                </StackPanel>
+                                <Button
+                                    Grid.Column="2"
+                                    Classes="link"
+                                    Foreground="{DynamicResource AccentBrush}"
+                                    FontSize="14.5"
+                                    Content="view full graph &#8594;"
+                                    Command="{Binding ViewGraphCommand}"
+                                />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+        <ContentControl Content="{Binding Annotations.OpenNote}" />
+    </Grid>
+</UserControl>

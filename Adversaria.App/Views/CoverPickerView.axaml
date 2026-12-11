@@ -1,0 +1,81 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Adversaria.App.ViewModels"
+    xmlns:ctl="using:Adversaria.App.Controls"
+    x:Class="Adversaria.App.Views.CoverPickerView"
+    x:DataType="vm:CoverPickerViewModel"
+>
+    <Border Classes="card" Padding="14">
+        <StackPanel Spacing="10">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                <TextBlock Text="CHOOSE A COVER" Classes="label" VerticalAlignment="Center" />
+                <Button
+                    Grid.Column="1"
+                    Classes="ghost"
+                    Padding="12,6"
+                    FontSize="13.5"
+                    Content="choose an image file&#8230;"
+                    Command="{Binding ChooseFileCommand}"
+                />
+                <Button
+                    Grid.Column="2"
+                    Classes="link"
+                    ToolTip.Tip="close"
+                    Foreground="{DynamicResource TextDimBrush}"
+                    Command="{Binding CloseCommand}"
+                >
+                    <ctl:Icon
+                        Classes="ico-sm"
+                        Data="{StaticResource IconClose}"
+                        Stroke="{Binding $parent[Button].Foreground}"
+                    />
+                </Button>
+            </Grid>
+
+            <TextBlock
+                Text="looking for covers&#8230;"
+                Classes="muted"
+                FontSize="13.5"
+                IsVisible="{Binding IsLoading}"
+            />
+            <TextBlock
+                Text="{Binding Message}"
+                Classes="muted"
+                FontSize="13.5"
+                TextWrapping="Wrap"
+                IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+            />
+
+            <ItemsControl ItemsSource="{Binding Candidates}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CoverCandidateViewModel">
+                        <Button
+                            Classes="link"
+                            Margin="0,0,10,10"
+                            Command="{Binding PickCommand}"
+                            VerticalAlignment="Top"
+                        >
+                            <Border
+                                Width="112"
+                                Height="168"
+                                CornerRadius="{DynamicResource RadiusSm}"
+                                ClipToBounds="True"
+                                BorderBrush="{DynamicResource LineBrush}"
+                                BorderThickness="1"
+                                Background="{DynamicResource InputBrush}"
+                            >
+                                <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" />
+                            </Border>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </Border>
+</UserControl>

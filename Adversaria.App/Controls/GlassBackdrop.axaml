@@ -1,0 +1,26 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctl="using:Adversaria.App.Controls"
+    x:Class="Adversaria.App.Controls.GlassBackdrop"
+    x:DataType="ctl:GlassBackdrop"
+    IsHitTestVisible="False"
+    IsVisible="{DynamicResource UsesGlass}"
+>
+    <!-- The material is inline, not a dynamic resource: Avalonia's ExperimentalAcrylicBorder throws
+         when its Material goes from set to unset, which a resource binding does on detach. -->
+    <ExperimentalAcrylicBorder
+        Opacity="0.45"
+        CornerRadius="{Binding CornerRadius, RelativeSource={RelativeSource AncestorType=ctl:GlassBackdrop}}"
+    >
+        <ExperimentalAcrylicBorder.Material>
+            <ExperimentalAcrylicMaterial
+                BackgroundSource="Digger"
+                TintColor="#0b0f1a"
+                TintOpacity="0.7"
+                MaterialOpacity="0.3"
+                FallbackColor="#1a1d28"
+            />
+        </ExperimentalAcrylicBorder.Material>
+    </ExperimentalAcrylicBorder>
+</UserControl>

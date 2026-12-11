@@ -1,0 +1,81 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctl="using:Adversaria.App.Controls"
+    x:Class="Adversaria.App.Views.WindowsTitleBar"
+    x:DataType="Window"
+>
+    <!-- Everything here reads its look from theme resources, so each theme restyles the bar. -->
+    <Border
+        Name="Bar"
+        Height="{DynamicResource TitleBarHeight}"
+        Background="{DynamicResource TitleBarBrush}"
+        BorderBrush="{DynamicResource TitleBarBorderBrush}"
+        BorderThickness="0,0,0,1"
+        WindowDecorationProperties.ElementRole="TitleBar"
+    >
+        <Grid ColumnDefinitions="Auto,*,Auto" Margin="{DynamicResource TitleBarPadding}">
+            <!-- App glyph and title share one row, centered on the bar's middle -->
+            <StackPanel
+                Grid.Column="0"
+                Orientation="Horizontal"
+                Spacing="10"
+                Margin="14,0,0,0"
+                VerticalAlignment="Center"
+                IsHitTestVisible="False"
+            >
+                <ctl:Icon
+                    Classes="ico-md"
+                    VerticalAlignment="Center"
+                    Data="{StaticResource IconLibrary}"
+                    Stroke="{DynamicResource AccentBrush}"
+                />
+                <TextBlock
+                    Name="TitleText"
+                    VerticalAlignment="Center"
+                    FontFamily="{DynamicResource TitleFont}"
+                    FontSize="13"
+                    Foreground="{DynamicResource TitleBarTextBrush}"
+                />
+            </StackPanel>
+
+            <StackPanel
+                Grid.Column="2"
+                Orientation="Horizontal"
+                Spacing="{DynamicResource CaptionButtonSpacing}"
+                VerticalAlignment="Center"
+            >
+                <Button
+                    Name="MinimizeButton"
+                    Classes="caption"
+                    WindowDecorationProperties.ElementRole="MinimizeButton"
+                    ToolTip.Tip="minimize"
+                >
+                    <ctl:CaptionGlyph
+                        Kind="Minimize"
+                        Stroke="{Binding $parent[Button].Foreground}"
+                    />
+                </Button>
+                <Button
+                    Name="MaximizeButton"
+                    Classes="caption"
+                    WindowDecorationProperties.ElementRole="MaximizeButton"
+                >
+                    <ctl:CaptionGlyph
+                        Name="MaximizeGlyph"
+                        Kind="Maximize"
+                        Stroke="{Binding $parent[Button].Foreground}"
+                    />
+                </Button>
+                <Button
+                    Name="CloseButton"
+                    Classes="caption close"
+                    WindowDecorationProperties.ElementRole="CloseButton"
+                    ToolTip.Tip="close"
+                >
+                    <ctl:CaptionGlyph Kind="Close" Stroke="{Binding $parent[Button].Foreground}" />
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

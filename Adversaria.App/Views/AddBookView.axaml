@@ -1,0 +1,415 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Adversaria.App.ViewModels"
+    xmlns:ctl="using:Adversaria.App.Controls"
+    x:Class="Adversaria.App.Views.AddBookView"
+    x:DataType="vm:AddBookViewModel"
+>
+    <ScrollViewer>
+        <StackPanel Margin="48" Spacing="24">
+            <Button
+                Classes="link"
+                HorizontalAlignment="Left"
+                FontSize="14.5"
+                Content="&#8592; library"
+                Command="{Binding CancelCommand}"
+            />
+            <TextBlock Text="add a book" Classes="h1" FontSize="30" />
+
+            <!-- Step 1: search -->
+            <StackPanel Spacing="24" IsVisible="{Binding IsSearchStep}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <TextBox
+                        Name="SearchBox"
+                        Text="{Binding SearchText}"
+                        PlaceholderText="title, author or ISBN"
+                    >
+                        <TextBox.KeyBindings>
+                            <KeyBinding Gesture="Enter" Command="{Binding SearchCommand}" />
+                        </TextBox.KeyBindings>
+                    </TextBox>
+                    <Button
+                        Grid.Column="1"
+                        Classes="primary"
+                        Padding="22,11"
+                        FontSize="15.5"
+                        Content="search"
+                        Command="{Binding SearchCommand}"
+                    />
+                </Grid>
+
+                <StackPanel Spacing="12">
+                    <TextBlock
+                        Text="{Binding ResultsHeader}"
+                        Classes="label"
+                        IsVisible="{Binding ResultsHeader, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                    />
+                    <ItemsControl ItemsSource="{Binding Results}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <ctl:ResponsiveGrid MinItemWidth="460" Spacing="16" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SearchResultViewModel">
+                                <Button
+                                    Classes="link"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Stretch"
+                                    Command="{Binding PickCommand}"
+                                >
+                                    <Border Classes="card" Padding="16,14">
+                                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                                            <Border
+                                                Width="56"
+                                                Height="84"
+                                                CornerRadius="{DynamicResource RadiusSm}"
+                                                ClipToBounds="True"
+                                                BorderBrush="{DynamicResource LineBrush}"
+                                                BorderThickness="1"
+                                                Background="{Binding Fallback}"
+                                            >
+                                                <Image
+                                                    Source="{Binding Thumbnail}"
+                                                    Stretch="UniformToFill"
+                                                    IsVisible="{Binding HasThumbnail}"
+                                                />
+                                            </Border>
+                                            <StackPanel
+                                                Grid.Column="1"
+                                                Spacing="2"
+                                                VerticalAlignment="Center"
+                                            >
+                                                <TextBlock
+                                                    Text="{Binding Title}"
+                                                    FontWeight="Bold"
+                                                    FontSize="15.5"
+                                                    TextWrapping="Wrap"
+                                                    Foreground="{DynamicResource TextBrush}"
+                                                />
+                                                <TextBlock
+                                                    Text="{Binding AuthorLine}"
+                                                    FontSize="13.5"
+                                                    Classes="muted"
+                                                />
+                                                <TextBlock
+                                                    Text="{Binding Edition}"
+                                                    FontSize="13.5"
+                                                    Classes="dim"
+                                                    TextWrapping="Wrap"
+                                                    IsVisible="{Binding HasEdition}"
+                                                />
+                                                <TextBlock
+                                                    Text="{Binding Sources}"
+                                                    FontSize="11.5"
+                                                    Classes="dim mono"
+                                                />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock
+                        Text="{Binding StatusMessage}"
+                        Classes="muted"
+                        FontSize="13.5"
+                        TextWrapping="Wrap"
+                        IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                    />
+                </StackPanel>
+
+                <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="12">
+                    <Border
+                        Height="1"
+                        Background="{DynamicResource LineBrush}"
+                        VerticalAlignment="Center"
+                    />
+                    <TextBlock
+                        Grid.Column="1"
+                        Text="or"
+                        FontSize="13.5"
+                        Foreground="{DynamicResource TextFaintBrush}"
+                    />
+                    <Border
+                        Grid.Column="2"
+                        Height="1"
+                        Background="{DynamicResource LineBrush}"
+                        VerticalAlignment="Center"
+                    />
+                </Grid>
+
+                <Button
+                    Classes="ghost"
+                    HorizontalAlignment="Left"
+                    Padding="18,10"
+                    FontSize="14.5"
+                    Content="enter the details manually"
+                    Command="{Binding ManualEntryCommand}"
+                />
+            </StackPanel>
+
+            <!-- Step 2: form -->
+            <StackPanel Spacing="20" IsVisible="{Binding IsFormStep}">
+                <Button
+                    Classes="link"
+                    HorizontalAlignment="Left"
+                    FontSize="14.5"
+                    Content="&#8592; back to search"
+                    Command="{Binding BackToSearchCommand}"
+                />
+
+                <Grid ColumnDefinitions="240,40,*">
+                    <!-- Cover -->
+                    <StackPanel Grid.Column="0" Spacing="10">
+                        <Border
+                            Width="240"
+                            Height="360"
+                            CornerRadius="{DynamicResource RadiusCover}"
+                            ClipToBounds="True"
+                            BorderBrush="{DynamicResource LineBrush}"
+                            BorderThickness="1"
+                            IsVisible="{Binding HasCover}"
+                        >
+                            <Image Source="{Binding CoverBitmap}" Stretch="UniformToFill" />
+                        </Border>
+                        <Grid Width="240" Height="360" IsVisible="{Binding NoCover}">
+                            <Rectangle
+                                RadiusX="8"
+                                RadiusY="8"
+                                Stroke="{DynamicResource LineStrongBrush}"
+                                StrokeThickness="1"
+                                StrokeDashArray="4,4"
+                            />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="12.5"
+                                Foreground="{DynamicResource TextFaintBrush}"
+                                Text="fetching cover&#8230;"
+                                IsVisible="{Binding IsFetchingCover}"
+                            />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="12.5"
+                                Foreground="{DynamicResource TextFaintBrush}"
+                                Text="no cover yet"
+                                IsVisible="{Binding !IsFetchingCover}"
+                            />
+                        </Grid>
+                        <Button
+                            Classes="ghost"
+                            Padding="10,7"
+                            FontSize="12.5"
+                            HorizontalAlignment="Stretch"
+                            Content="{Binding CoverButtonLabel}"
+                            Command="{Binding CoverPicker.ToggleCommand}"
+                        />
+                    </StackPanel>
+
+                    <!-- Fields -->
+                    <StackPanel Grid.Column="2" Spacing="14">
+                        <ContentControl
+                            Content="{Binding CoverPicker}"
+                            IsVisible="{Binding CoverPicker.IsOpen}"
+                        />
+
+                        <Grid ColumnDefinitions="*,12,*">
+                            <StackPanel Grid.Column="0" Spacing="4">
+                                <TextBlock Text="TITLE" Classes="label-sm" />
+                                <TextBox
+                                    Classes="deep"
+                                    Text="{Binding Title}"
+                                    PlaceholderText="book title"
+                                />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Spacing="4">
+                                <TextBlock Text="AUTHOR" Classes="label-sm" />
+                                <TextBox
+                                    Classes="deep"
+                                    Text="{Binding Author}"
+                                    PlaceholderText="author name"
+                                />
+                            </StackPanel>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,12,*">
+                            <StackPanel Grid.Column="0" Spacing="4">
+                                <TextBlock Text="NATIONALITY" Classes="label-sm" />
+                                <TextBox
+                                    Classes="deep"
+                                    Text="{Binding Nationality}"
+                                    PlaceholderText="e.g. Brazil"
+                                />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Spacing="4">
+                                <TextBlock Text="ORIGINAL LANGUAGE" Classes="label-sm" />
+                                <TextBox
+                                    Classes="deep mono"
+                                    Text="{Binding OriginalLanguage}"
+                                    PlaceholderText="e.g. portuguese"
+                                />
+                            </StackPanel>
+                        </Grid>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="EDITION READ" Classes="label-sm" />
+                            <TextBox
+                                Classes="deep"
+                                Text="{Binding Edition}"
+                                PlaceholderText="publisher &#183; translator"
+                            />
+                        </StackPanel>
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="STYLE" Classes="label-sm" />
+                            <ItemsControl ItemsSource="{Binding Styles}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:StyleTagViewModel">
+                                        <Border Classes="pill" Margin="0,0,6,6" Padding="9,3,4,3">
+                                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                                <TextBlock
+                                                    Text="{Binding Label}"
+                                                    FontSize="12.5"
+                                                    VerticalAlignment="Center"
+                                                />
+                                                <Button
+                                                    Classes="link"
+                                                    Padding="2"
+                                                    ToolTip.Tip="remove"
+                                                    Foreground="{DynamicResource TextDimBrush}"
+                                                    Command="{Binding RemoveCommand}"
+                                                >
+                                                    <ctl:Icon
+                                                        Classes="ico-sm"
+                                                        Width="9"
+                                                        Height="9"
+                                                        Data="{StaticResource IconClose}"
+                                                        Stroke="{Binding $parent[Button].Foreground}"
+                                                    />
+                                                </Button>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBox
+                                Classes="deep"
+                                Text="{Binding StyleInput}"
+                                PlaceholderText="add a style tag and press enter"
+                            >
+                                <TextBox.KeyBindings>
+                                    <KeyBinding
+                                        Gesture="Enter"
+                                        Command="{Binding AddStyleCommand}"
+                                    />
+                                </TextBox.KeyBindings>
+                            </TextBox>
+                        </StackPanel>
+
+                        <Border
+                            BorderBrush="{DynamicResource LineBrush}"
+                            BorderThickness="0,1,0,0"
+                            Padding="0,14,0,0"
+                        >
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="READING STATUS" Classes="label" />
+                                <ItemsControl ItemsSource="{Binding StatusChoices}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:StatusChoiceViewModel">
+                                            <Button
+                                                Classes="chip"
+                                                Classes.active="{Binding IsActive}"
+                                                Margin="0,0,6,6"
+                                                Padding="11,5"
+                                                FontSize="12.5"
+                                                Content="{Binding Label}"
+                                                Command="{Binding PickCommand}"
+                                            />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <Grid ColumnDefinitions="*,10,*" IsVisible="{Binding ShowStarted}">
+                                    <StackPanel Grid.Column="0" Spacing="3">
+                                        <TextBlock Text="STARTED" Classes="label-sm" />
+                                        <TextBox
+                                            Classes="deep"
+                                            Text="{Binding StartedInput}"
+                                            PlaceholderText="e.g. Oct 2026"
+                                        />
+                                    </StackPanel>
+                                    <StackPanel
+                                        Grid.Column="2"
+                                        Spacing="3"
+                                        IsVisible="{Binding ShowFinished}"
+                                    >
+                                        <TextBlock Text="FINISHED" Classes="label-sm" />
+                                        <TextBox
+                                            Classes="deep"
+                                            Text="{Binding FinishedInput}"
+                                            PlaceholderText="e.g. Oct 2026"
+                                        />
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Spacing="3" IsVisible="{Binding ShowReason}">
+                                    <TextBlock Text="WHY YOU STOPPED" Classes="label-sm" />
+                                    <TextBox
+                                        Classes="deep"
+                                        AcceptsReturn="True"
+                                        TextWrapping="Wrap"
+                                        MinHeight="56"
+                                        Text="{Binding AbandonedReason}"
+                                        PlaceholderText="what made you put it down?"
+                                    />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock
+                            Text="{Binding Error}"
+                            Foreground="{DynamicResource DangerBrush}"
+                            FontSize="13.5"
+                            TextWrapping="Wrap"
+                            IsVisible="{Binding HasError}"
+                        />
+
+                        <StackPanel
+                            Orientation="Horizontal"
+                            Spacing="10"
+                            HorizontalAlignment="Right"
+                            Margin="0,6,0,0"
+                        >
+                            <Button
+                                Classes="ghost"
+                                Padding="18,10"
+                                FontSize="14.5"
+                                Content="cancel"
+                                Command="{Binding CancelCommand}"
+                            />
+                            <Button
+                                Classes="primary"
+                                Padding="20,10"
+                                FontSize="14.5"
+                                Content="save to library"
+                                Command="{Binding SaveCommand}"
+                            />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

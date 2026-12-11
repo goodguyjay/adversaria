@@ -1,0 +1,6 @@
+<Solution>
+    <Project Path="Adversaria.App/Adversaria.App.csproj" />
+    <Project Path="Adversaria.App.Tests/Adversaria.App.Tests.csproj" />
+    <Project Path="Adversaria.Core/Adversaria.Core.csproj" />
+    <Project Path="Adversaria.Core.Tests/Adversaria.Core.Tests.csproj" />
+</Solution>

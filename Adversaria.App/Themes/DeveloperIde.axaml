@@ -1,0 +1,84 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+>
+    <!-- developer / ide: flat graphite surfaces, square corners, monospaced headings, violet accent -->
+    <FontFamily x:Key="UiFont">avares://Adversaria.App/Assets/Fonts#Selawik</FontFamily>
+    <FontFamily x:Key="MonoFont">avares://Adversaria.App/Assets/Fonts#IBM Plex Mono</FontFamily>
+    <FontFamily x:Key="HeadingFont">avares://Adversaria.App/Assets/Fonts#IBM Plex Mono</FontFamily>
+    <FontFamily x:Key="TitleFont">avares://Adversaria.App/Assets/Fonts#IBM Plex Mono</FontFamily>
+    <FontFamily x:Key="ButtonFont">avares://Adversaria.App/Assets/Fonts#IBM Plex Mono</FontFamily>
+    <FontFamily x:Key="ContentControlThemeFontFamily">
+        avares://Adversaria.App/Assets/Fonts#Selawik
+    </FontFamily>
+
+    <SolidColorBrush x:Key="DialogBrush" Color="#26262b" />
+    <!-- Plex Mono ships Regular and Medium only; asking for more would be a synthesized, smeared bold. -->
+    <FontWeight x:Key="NavActiveWeight">Medium</FontWeight>
+
+    <x:Boolean x:Key="UsesGlass">False</x:Boolean>
+
+    <SolidColorBrush x:Key="BgBrush" Color="#1c1c20" />
+    <SolidColorBrush x:Key="SidebarBrush" Color="#242428" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#26262b" />
+    <SolidColorBrush x:Key="InputBrush" Color="#2d2d33" />
+    <SolidColorBrush x:Key="InputDeepBrush" Color="#1c1c20" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#2d2d33" />
+    <SolidColorBrush x:Key="LineBrush" Color="#3a3a40" />
+    <SolidColorBrush x:Key="LineStrongBrush" Color="#55555e" />
+    <SolidColorBrush x:Key="TextBrush" Color="#e6e6ea" />
+    <SolidColorBrush x:Key="TextSoftBrush" Color="#c4c4cc" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#a2a2ac" />
+    <SolidColorBrush x:Key="TextDimBrush" Color="#8e8e98" />
+    <SolidColorBrush x:Key="TextFaintBrush" Color="#55555e" />
+    <SolidColorBrush x:Key="NoteTextBrush" Color="#d2d2d9" />
+    <SolidColorBrush x:Key="OnAccentBrush" Color="#1b1420" />
+    <SolidColorBrush x:Key="ScrimBrush" Color="#990c0c0f" />
+    <SolidColorBrush x:Key="NationalityBrush" Color="#6fb3a5" />
+    <SolidColorBrush x:Key="StyleNodeBrush" Color="#e0a96d" />
+    <SolidColorBrush x:Key="LabelChipBorderBrush" Color="#4a4a54" />
+    <SolidColorBrush x:Key="LabelChipTextBrush" Color="#b0b0ba" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#e07a6a" />
+    <SolidColorBrush x:Key="SidebarEdgeBrush" Color="#3a3a40" />
+
+    <SolidColorBrush x:Key="AccentBrush" Color="#b98cce" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#26b98cce" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#c6a0d8" />
+
+    <CornerRadius x:Key="RadiusSm">3</CornerRadius>
+    <CornerRadius x:Key="RadiusMd">4</CornerRadius>
+    <CornerRadius x:Key="RadiusLg">4</CornerRadius>
+    <CornerRadius x:Key="RadiusXl">6</CornerRadius>
+    <CornerRadius x:Key="RadiusPill">4</CornerRadius>
+    <CornerRadius x:Key="RadiusCover">4</CornerRadius>
+
+    <!-- Titlebar: an IDE-style flat strip with a hairline, flush square caption buttons -->
+    <x:Double x:Key="TitleBarHeight">34</x:Double>
+    <Thickness x:Key="TitleBarPadding">0</Thickness>
+    <SolidColorBrush x:Key="TitleBarBrush" Color="#242428" />
+    <SolidColorBrush x:Key="TitleBarBorderBrush" Color="#3a3a40" />
+    <SolidColorBrush x:Key="TitleBarTextBrush" Color="#a2a2ac" />
+    <SolidColorBrush x:Key="CaptionHoverBrush" Color="#33ffffff" />
+    <SolidColorBrush x:Key="CaptionCloseHoverBrush" Color="#e81123" />
+    <SolidColorBrush x:Key="CaptionCloseForegroundBrush" Color="#ffffff" />
+    <x:Double x:Key="CaptionButtonWidth">46</x:Double>
+    <x:Double x:Key="CaptionButtonHeight">34</x:Double>
+    <x:Double x:Key="CaptionButtonSpacing">0</x:Double>
+    <CornerRadius x:Key="CaptionButtonRadius">0</CornerRadius>
+
+    <SolidColorBrush x:Key="TextControlBackground" Color="#2d2d33" />
+    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#2d2d33" />
+    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#2d2d33" />
+    <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#26262b" />
+    <SolidColorBrush x:Key="TextControlBorderBrush" Color="#3a3a40" />
+    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#55555e" />
+    <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#b98cce" />
+    <SolidColorBrush x:Key="TextControlForeground" Color="#e6e6ea" />
+    <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#e6e6ea" />
+    <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#e6e6ea" />
+    <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#6f6f78" />
+    <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#6f6f78" />
+    <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#6f6f78" />
+    <Thickness x:Key="TextControlBorderThemeThickness">1</Thickness>
+    <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
+</ResourceDictionary>

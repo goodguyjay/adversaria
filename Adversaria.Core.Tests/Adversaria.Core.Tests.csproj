@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <IsPackable>false</IsPackable>
+        <!-- Tests don't need cooperative cancellation; the analyzer only adds noise here. -->
+        <NoWarn>$(NoWarn);xUnit1051</NoWarn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Using Include="Xunit" />
+        <PackageReference Include="xunit.v3.mtp-v2" Version="3.2.2" />
+        <PackageReference Include="NSubstitute" Version="6.2.0" />
+        <PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="3.119.4" />
+        <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="3.119.4" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Adversaria.Core\Adversaria.Core.csproj" />
+    </ItemGroup>
+</Project>

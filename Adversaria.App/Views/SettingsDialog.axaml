@@ -1,0 +1,142 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Adversaria.App.ViewModels"
+    xmlns:ctl="using:Adversaria.App.Controls"
+    x:Class="Adversaria.App.Views.SettingsDialog"
+    x:DataType="vm:MainWindowViewModel"
+>
+    <Grid Background="{DynamicResource ScrimBrush}" Margin="0" Name="Scrim">
+        <Panel Width="500" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <ctl:GlassBackdrop CornerRadius="{DynamicResource RadiusXl}" />
+            <Border Classes="dialog">
+                <StackPanel Spacing="18">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock
+                            Text="settings"
+                            FontSize="18"
+                            FontWeight="Bold"
+                            VerticalAlignment="Center"
+                        />
+                        <Button
+                            Grid.Column="1"
+                            Classes="link"
+                            Command="{Binding CloseSettingsCommand}"
+                            ToolTip.Tip="close"
+                            Foreground="{DynamicResource TextDimBrush}"
+                        >
+                            <ctl:Icon
+                                Classes="ico-sm"
+                                Data="{StaticResource IconClose}"
+                                Stroke="{Binding $parent[Button].Foreground}"
+                            />
+                        </Button>
+                    </Grid>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="YOUR NAME (OPTIONAL)" Classes="label" />
+                        <TextBox
+                            Classes="deep"
+                            Text="{Binding UserName}"
+                            PlaceholderText="anonymous"
+                        />
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="GOOGLE BOOKS API KEY (OPTIONAL)" Classes="label" />
+                        <TextBox
+                            Classes="deep"
+                            Text="{Binding GoogleBooksApiKey}"
+                            PlaceholderText="improves book search results"
+                        />
+                        <TextBlock
+                            Text="google's shared quota is often used up. a personal key (free) keeps google books working; open library needs none. stored on this computer only."
+                            Classes="dim"
+                            FontSize="12.5"
+                            TextWrapping="Wrap"
+                            LineHeight="16"
+                        />
+                    </StackPanel>
+
+                    <StackPanel
+                        Spacing="8"
+                        DataContext="{Binding Updates}"
+                        x:DataType="vm:UpdatesViewModel"
+                    >
+                        <TextBlock Text="UPDATES" Classes="label" />
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                            <TextBlock Text="{Binding VersionText}" VerticalAlignment="Center" />
+                            <Button
+                                Grid.Column="1"
+                                Classes="ghost"
+                                Content="check for updates"
+                                Command="{Binding CheckCommand}"
+                            />
+                            <Button
+                                Grid.Column="2"
+                                Classes="ghost"
+                                Content="install and restart"
+                                IsVisible="{Binding HasUpdate}"
+                                Command="{Binding InstallCommand}"
+                            />
+                        </Grid>
+                        <TextBlock
+                            Text="{Binding StatusText}"
+                            Classes="dim"
+                            FontSize="12.5"
+                            TextWrapping="Wrap"
+                        />
+                    </StackPanel>
+
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="WORKSPACE" Classes="label" />
+                        <Button
+                            Classes="ghost"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left"
+                            Content="open another workspace…"
+                            Command="{Binding OpenWorkspaceCommand}"
+                        />
+                        <Button
+                            Classes="ghost"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left"
+                            Content="new workspace…"
+                            Command="{Binding NewWorkspaceCommand}"
+                        />
+                    </StackPanel>
+
+                    <Border
+                        BorderBrush="{DynamicResource LineBrush}"
+                        BorderThickness="0,1,0,0"
+                        Padding="0,16,0,0"
+                    >
+                        <StackPanel Spacing="10">
+                            <Button
+                                Classes="ghost"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Left"
+                                Content="export workspace"
+                                IsEnabled="False"
+                            />
+                            <Button
+                                Classes="ghost"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Left"
+                                Content="import workspace"
+                                IsEnabled="False"
+                            />
+                            <Button
+                                Classes="ghost"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Left"
+                                Content="export to markdown"
+                                IsEnabled="False"
+                            />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Panel>
+    </Grid>
+</UserControl>

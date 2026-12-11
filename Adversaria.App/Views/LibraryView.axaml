@@ -1,0 +1,119 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Adversaria.App.ViewModels"
+    xmlns:ctl="using:Adversaria.App.Controls"
+    x:Class="Adversaria.App.Views.LibraryView"
+    x:DataType="vm:LibraryViewModel"
+>
+    <ScrollViewer>
+        <StackPanel Margin="48" Spacing="32">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="library" Classes="h1" VerticalAlignment="Center" />
+                <Button
+                    Grid.Column="1"
+                    Classes="primary"
+                    Content="+ new book"
+                    Command="{Binding AddBookCommand}"
+                />
+            </Grid>
+
+            <ItemsControl ItemsSource="{Binding Books}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ctl:ResponsiveGrid MinItemWidth="200" Spacing="28" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:BookCardViewModel">
+                        <Button
+                            Classes="link"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Top"
+                            VerticalContentAlignment="Top"
+                            HorizontalContentAlignment="Stretch"
+                            Command="{Binding OpenCommand}"
+                        >
+                            <StackPanel Spacing="10">
+                                <ctl:AspectRatioBox Ratio="1.5">
+                                    <Border
+                                        CornerRadius="{DynamicResource RadiusCover}"
+                                        ClipToBounds="True"
+                                        BorderBrush="{DynamicResource LineBrush}"
+                                        BorderThickness="1"
+                                        Background="{Binding CoverFallback}"
+                                    >
+                                        <Image
+                                            Source="{Binding Cover}"
+                                            Stretch="UniformToFill"
+                                            IsVisible="{Binding HasCover}"
+                                        />
+                                    </Border>
+                                </ctl:AspectRatioBox>
+                                <StackPanel Spacing="2">
+                                    <TextBlock
+                                        Text="{Binding Title}"
+                                        FontWeight="Bold"
+                                        FontSize="15.5"
+                                        FontFamily="{DynamicResource TitleFont}"
+                                        TextWrapping="Wrap"
+                                        LineHeight="21"
+                                        Foreground="{DynamicResource TextBrush}"
+                                    />
+                                    <TextBlock
+                                        Text="{Binding AuthorName}"
+                                        FontSize="13.5"
+                                        Foreground="{DynamicResource TextMutedBrush}"
+                                        TextTrimming="CharacterEllipsis"
+                                    />
+                                </StackPanel>
+                                <Border
+                                    Classes="pill"
+                                    HorizontalAlignment="Left"
+                                    IsVisible="{Binding HasTag}"
+                                >
+                                    <TextBlock
+                                        Text="{Binding Tag}"
+                                        Classes="mono"
+                                        FontSize="12.5"
+                                        Foreground="{DynamicResource TextSoftBrush}"
+                                    />
+                                </Border>
+                            </StackPanel>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Border
+                Classes="card"
+                Padding="32"
+                HorizontalAlignment="Left"
+                IsVisible="{Binding IsEmpty}"
+            >
+                <StackPanel Spacing="14">
+                    <TextBlock Text="your library is empty" FontSize="18" FontWeight="Bold" />
+                    <TextBlock
+                        Text="add your first book to start building connections between authors, countries and styles."
+                        Classes="muted"
+                        FontSize="14.5"
+                        TextWrapping="Wrap"
+                        MaxWidth="360"
+                    />
+                    <Button
+                        Classes="primary"
+                        Content="+ add your first book"
+                        HorizontalAlignment="Left"
+                        Command="{Binding AddBookCommand}"
+                    />
+                </StackPanel>
+            </Border>
+
+            <TextBlock
+                Text="no books match your filters."
+                Classes="muted"
+                IsVisible="{Binding HasNoMatches}"
+            />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

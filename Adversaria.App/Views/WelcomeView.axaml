@@ -1,0 +1,55 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Adversaria.App.ViewModels"
+    x:Class="Adversaria.App.Views.WelcomeView"
+    x:DataType="vm:MainWindowViewModel"
+>
+    <Grid Background="{DynamicResource BgBrush}">
+        <Border
+            Classes="dialog"
+            Width="440"
+            Padding="36"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+        >
+            <StackPanel Spacing="20">
+                <StackPanel Spacing="6">
+                    <TextBlock
+                        Text="adversaria"
+                        Classes="h2"
+                        Foreground="{DynamicResource AccentBrush}"
+                    />
+                    <TextBlock
+                        Text="your library lives in a single portable file. open an existing one, or start a new one wherever you like."
+                        TextWrapping="Wrap"
+                        Classes="muted"
+                        FontSize="14.5"
+                        LineHeight="19"
+                    />
+                </StackPanel>
+                <StackPanel Spacing="10">
+                    <Button
+                        Classes="primary"
+                        HorizontalAlignment="Stretch"
+                        Content="new workspace…"
+                        Command="{Binding NewWorkspaceCommand}"
+                    />
+                    <Button
+                        Classes="ghost"
+                        HorizontalAlignment="Stretch"
+                        Content="open workspace…"
+                        Command="{Binding OpenWorkspaceCommand}"
+                    />
+                </StackPanel>
+                <TextBlock
+                    Text="{Binding WelcomeMessage}"
+                    TextWrapping="Wrap"
+                    FontSize="13.5"
+                    Foreground="{DynamicResource DangerBrush}"
+                    IsVisible="{Binding WelcomeMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

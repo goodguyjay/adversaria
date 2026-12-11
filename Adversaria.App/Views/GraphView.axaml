@@ -1,0 +1,250 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Adversaria.App.ViewModels"
+    xmlns:ctl="using:Adversaria.App.Controls"
+    x:Class="Adversaria.App.Views.GraphView"
+    x:DataType="vm:GraphViewModel"
+>
+    <Grid RowDefinitions="Auto,*" Margin="48" RowSpacing="24">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <TextBlock Text="connections graph" Classes="h2" VerticalAlignment="Center" />
+            <StackPanel Grid.Column="1" Spacing="4">
+                <TextBlock Text="SEARCH A NODE" Classes="label" />
+                <TextBox
+                    Width="240"
+                    Text="{Binding SearchText}"
+                    PlaceholderText="author, nationality or style"
+                >
+                    <TextBox.KeyBindings>
+                        <KeyBinding Gesture="Enter" Command="{Binding JumpToMatchCommand}" />
+                    </TextBox.KeyBindings>
+                </TextBox>
+            </StackPanel>
+        </Grid>
+
+        <Border
+            Grid.Row="1"
+            MinHeight="420"
+            ClipToBounds="True"
+            Background="{DynamicResource SidebarBrush}"
+            BorderBrush="{DynamicResource LineBrush}"
+            BorderThickness="1"
+            CornerRadius="{DynamicResource RadiusLg}"
+        >
+            <Grid>
+                <ctl:GraphCanvas
+                    Name="Canvas"
+                    Simulation="{Binding Simulation}"
+                    SelectedId="{Binding SelectedId}"
+                    MatchIds="{Binding MatchIds}"
+                    AuthorBrush="{DynamicResource AccentBrush}"
+                    NationalityBrush="{DynamicResource NationalityBrush}"
+                    StyleBrush="{DynamicResource StyleNodeBrush}"
+                    EdgeBrush="{DynamicResource LineStrongBrush}"
+                    NodeFillBrush="{DynamicResource SidebarBrush}"
+                    OutlineBrush="{DynamicResource BgBrush}"
+                    LabelBrush="{DynamicResource TextSoftBrush}"
+                    IsVisible="{Binding !IsEmpty}"
+                />
+
+                <!-- Legend -->
+                <Border
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Margin="16"
+                    Background="{DynamicResource SidebarBrush}"
+                    Opacity="0.92"
+                    BorderBrush="{DynamicResource LineBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="14,8"
+                    IsVisible="{Binding !IsEmpty}"
+                >
+                    <StackPanel Orientation="Horizontal" Spacing="16">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Ellipse
+                                Width="10"
+                                Height="10"
+                                Fill="{DynamicResource AccentBrush}"
+                                VerticalAlignment="Center"
+                            />
+                            <TextBlock
+                                Text="author"
+                                FontSize="13.5"
+                                Foreground="{DynamicResource TextSoftBrush}"
+                            />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Ellipse
+                                Width="10"
+                                Height="10"
+                                Stroke="{DynamicResource NationalityBrush}"
+                                StrokeThickness="2"
+                                VerticalAlignment="Center"
+                            />
+                            <TextBlock
+                                Text="nationality"
+                                FontSize="13.5"
+                                Foreground="{DynamicResource TextSoftBrush}"
+                            />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Ellipse
+                                Width="10"
+                                Height="10"
+                                Stroke="{DynamicResource StyleNodeBrush}"
+                                StrokeThickness="2"
+                                StrokeDashArray="1.2,1.2"
+                                VerticalAlignment="Center"
+                            />
+                            <TextBlock
+                                Text="style"
+                                FontSize="13.5"
+                                Foreground="{DynamicResource TextSoftBrush}"
+                            />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Selected node -->
+                <Panel
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="16"
+                    Width="240"
+                    IsVisible="{Binding HasSelection}"
+                >
+                    <ctl:GlassBackdrop CornerRadius="{DynamicResource RadiusLg}" />
+                    <Border Classes="card" Padding="16">
+                        <StackPanel Spacing="6">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="SELECTED NODE" Classes="label" />
+                                <Button
+                                    Grid.Column="1"
+                                    Classes="link"
+                                    Foreground="{DynamicResource TextDimBrush}"
+                                    ToolTip.Tip="clear selection"
+                                    Command="{Binding ClearSelectionCommand}"
+                                >
+                                    <ctl:Icon
+                                        Classes="ico-sm"
+                                        Width="10"
+                                        Height="10"
+                                        Data="{StaticResource IconClose}"
+                                        Stroke="{Binding $parent[Button].Foreground}"
+                                    />
+                                </Button>
+                            </Grid>
+                            <TextBlock
+                                Text="{Binding Selected.Title}"
+                                FontSize="17"
+                                FontWeight="Bold"
+                                TextWrapping="Wrap"
+                            />
+                            <TextBlock
+                                Text="{Binding Selected.KindLabel}"
+                                FontSize="12.5"
+                                Classes="dim mono"
+                            />
+                            <TextBlock
+                                Text="{Binding Selected.Subtitle}"
+                                FontSize="13.5"
+                                TextWrapping="Wrap"
+                                Foreground="{DynamicResource TextSoftBrush}"
+                                IsVisible="{Binding Selected.HasSubtitle}"
+                            />
+                            <TextBlock
+                                Text="{Binding Selected.CountText}"
+                                FontSize="13.5"
+                                Classes="dim"
+                            />
+                            <ItemsControl ItemsSource="{Binding Selected.Books}" Margin="0,6,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:NodeBookViewModel">
+                                        <Button
+                                            Classes="link"
+                                            HorizontalAlignment="Left"
+                                            FontSize="13.5"
+                                            Margin="0,0,0,2"
+                                            Foreground="{DynamicResource AccentBrush}"
+                                            Content="{Binding Title}"
+                                            Command="{Binding OpenCommand}"
+                                        />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock
+                                Text="{Binding Selected.HiddenBooksText}"
+                                FontSize="12.5"
+                                Classes="dim"
+                                IsVisible="{Binding Selected.HasHiddenBooks}"
+                            />
+                        </StackPanel>
+                    </Border>
+                </Panel>
+
+                <!-- Zoom -->
+                <Border
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Margin="16"
+                    Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource LineBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource RadiusPill}"
+                    ClipToBounds="True"
+                    IsVisible="{Binding !IsEmpty}"
+                >
+                    <StackPanel Orientation="Horizontal">
+                        <Button
+                            Name="ZoomOutButton"
+                            Width="36"
+                            Height="36"
+                            Padding="0"
+                            CornerRadius="0"
+                            ToolTip.Tip="zoom out"
+                            Foreground="{DynamicResource TextBrush}"
+                            FontSize="18"
+                            Content="&#8722;"
+                        />
+                        <Border Width="1" Background="{DynamicResource LineBrush}" />
+                        <Button
+                            Name="ZoomInButton"
+                            Width="36"
+                            Height="36"
+                            Padding="0"
+                            CornerRadius="0"
+                            ToolTip.Tip="zoom in"
+                            Foreground="{DynamicResource TextBrush}"
+                            FontSize="18"
+                            Content="+"
+                        />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="6"
+                    IsVisible="{Binding IsEmpty}"
+                >
+                    <TextBlock
+                        Text="nothing to connect yet"
+                        FontSize="18"
+                        FontWeight="Bold"
+                        HorizontalAlignment="Center"
+                    />
+                    <TextBlock
+                        Text="add books with an author's nationality and some style tags to see how they link up."
+                        Classes="muted"
+                        FontSize="14.5"
+                        TextWrapping="Wrap"
+                        MaxWidth="360"
+                        TextAlignment="Center"
+                    />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

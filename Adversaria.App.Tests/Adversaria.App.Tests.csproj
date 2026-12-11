@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <IsPackable>false</IsPackable>
+        <!-- Tests don't need cooperative cancellation; the analyzer only adds noise here. -->
+        <NoWarn>$(NoWarn);xUnit1051</NoWarn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Using Include="Xunit" />
+        <PackageReference Include="xunit.v3.mtp-v2" Version="3.2.2" />
+        <PackageReference Include="NSubstitute" Version="6.2.0" />
+        <PackageReference Include="Avalonia.Headless.XUnit" Version="12.1.4" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Adversaria.App\Adversaria.App.csproj" />
+        <ProjectReference Include="..\Adversaria.Core\Adversaria.Core.csproj" />
+    </ItemGroup>
+</Project>

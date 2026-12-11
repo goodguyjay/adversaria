@@ -1,0 +1,69 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Adversaria.App.ViewModels"
+    x:Class="Adversaria.App.Views.LibraryFiltersView"
+    x:DataType="vm:LibraryFiltersViewModel"
+>
+    <DockPanel LastChildFill="True">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="24">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="SEARCH" Classes="label" />
+                    <TextBox Text="{Binding SearchText}" PlaceholderText="title or author" />
+                </StackPanel>
+
+                <StackPanel Spacing="8" IsVisible="{Binding HasGenres}">
+                    <TextBlock Text="GENRE" Classes="label" />
+                    <ItemsControl ItemsSource="{Binding GenreChips}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FilterChipViewModel">
+                                <!-- A long style tag is trimmed to the sidebar's width; the tooltip has it in full -->
+                                <Button
+                                    Classes="chip"
+                                    Classes.active="{Binding IsActive}"
+                                    Margin="0,0,8,8"
+                                    MaxWidth="{Binding $parent[ScrollViewer].Bounds.Width}"
+                                    ToolTip.Tip="{Binding Label}"
+                                    Command="{Binding ToggleCommand}"
+                                >
+                                    <TextBlock
+                                        Text="{Binding Label}"
+                                        TextTrimming="CharacterEllipsis"
+                                    />
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Text="STATUS" Classes="label" />
+                    <ItemsControl ItemsSource="{Binding StatusChips}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FilterChipViewModel">
+                                <Button
+                                    Classes="chip"
+                                    Classes.active="{Binding IsActive}"
+                                    Margin="0,0,8,8"
+                                    Content="{Binding Label}"
+                                    Command="{Binding ToggleCommand}"
+                                />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>graph — adversaria</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  @font-face { font-family: 'Selawik'; src: url('/_blob/b5d18dc6bb354e49b463b564847c7f3a') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Selawik'; src: url('/_blob/c442aa65b4cc802230d520eafafef31e') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+  body { margin: 0; font-family: 'Selawik', 'Segoe UI', system-ui, sans-serif; }
+  a { text-decoration: none; }
+  .sidebar-rail { position: relative; }
+  .collapse-btn { position: absolute; top: 28px; right: -14px; width: 28px; height: 28px; border-radius: 50%; background: #1a1c22; border: 1px solid #2d323c; color: #9a9890; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.15s ease; cursor: pointer; z-index: 5; }
+  .sidebar-rail:hover .collapse-btn, .collapse-btn:focus-visible { opacity: 1; }
+</style>
+</helmet>
+<div style="display: flex; flex-direction: column; min-height: 960px; background: #15171c; color: #e9e6df;">
+
+  <div style="flex: 0 0 40px; display: flex; align-items: center; background: #1a1c22; border-bottom: 1px solid #2d323c;">
+    <span style="padding-left: 16px; font-weight: 700; font-size: 13px; color: {{accent}};">adversaria</span>
+    <div style="flex: 1 1 auto;"></div>
+    <button type="button" aria-label="minimize" style="width: 46px; height: 40px; background: none; border: none; color: #83817a; font-size: 14px; cursor: pointer;">&#x2013;</button>
+    <button type="button" aria-label="maximize" style="width: 46px; height: 40px; background: none; border: none; color: #83817a; font-size: 11px; cursor: pointer;">&#x25A1;</button>
+    <button type="button" aria-label="close" style="width: 46px; height: 40px; background: none; border: none; color: #83817a; font-size: 14px; cursor: pointer;">&#x2715;</button>
+  </div>
+
+  <div style="flex: 1 1 auto; display: flex; flex-wrap: wrap;">
+
+    <div class="sidebar-rail" style="flex: 0 0 {{sidebarWidth}}; min-width: {{sidebarWidth}}; box-sizing: border-box; padding: {{sidebarPadding}}; display: flex; flex-direction: column; gap: 24px; background: #1a1c22; border-right: 1px solid #2d323c;">
+
+      <sc-if value="{{expanded}}">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
+          <span style="font-size: 15px; font-weight: 600; line-height: 1.35; color: #e9e6df;">{{greetingText}}</span>
+          <button type="button" onClick="{{openSettings}}" aria-label="settings" title="settings" style="flex-shrink: 0; width: 26px; height: 26px; background: none; border: 1px solid #2d323c; border-radius: 6px; color: #9a9890; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 13a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V19a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H5a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H11a1.7 1.7 0 0 0 1-1.6V5a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V11a1.7 1.7 0 0 0 1.6 1H19a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.6 1z"></path></svg>
+          </button>
+        </div>
+      </sc-if>
+      <sc-if value="{{collapsed}}">
+        <div style="display: flex; align-items: center; justify-content: center;">
+          <span aria-label="{{displayName}}" style="font-weight: 700; font-size: 16px; color: {{accent}};">{{initial}}</span>
+        </div>
+      </sc-if>
+
+      <button type="button" class="collapse-btn" onClick="{{toggleCollapse}}" aria-label="{{collapseLabel}}" title="{{collapseLabel}}">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{collapseIconTransform}};"><path d="M15 6l-6 6 6 6"></path></svg>
+      </button>
+
+      <nav style="display: flex; flex-direction: column; gap: 4px; margin: 0 -12px;" aria-label="main navigation">
+        <a href="Main.dc.html" title="library" style="display: flex; align-items: center; justify-content: {{navJustify}}; gap: 10px; padding: 10px 12px; border-radius: 8px; color: #c7c4bb; font-size: 14px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M4 5.5c2-1 5-1 8 0v13c-3-1-6-1-8 0z"></path><path d="M20 5.5c-2-1-5-1-8 0v13c3-1 6-1 8 0z"></path></svg>
+          <sc-if value="{{expanded}}"><span>library</span></sc-if>
+        </a>
+        <a href="Graph.dc.html" title="authors" style="display: flex; align-items: center; justify-content: {{navJustify}}; gap: 10px; padding: 10px 12px; border-radius: 8px; color: #c7c4bb; font-size: 14px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.5 20c1-4 4-6 6.5-6s5.5 2 6.5 6"></path></svg>
+          <sc-if value="{{expanded}}"><span>authors</span></sc-if>
+        </a>
+        <a href="Graph.dc.html" aria-current="page" title="graph" style="display: flex; align-items: center; justify-content: {{navJustify}}; gap: 10px; padding: 10px 12px; border-radius: 8px; background: {{accent}}26; color: #e9e6df; font-size: 14px; font-weight: 500;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex-shrink: 0;"><circle cx="6" cy="18" r="2"></circle><circle cx="12" cy="6" r="2"></circle><circle cx="18" cy="16" r="2"></circle><path d="M7.6 16.8 10.6 7.6M13.4 7.8 16.6 14.6"></path></svg>
+          <sc-if value="{{expanded}}"><span>graph</span></sc-if>
+        </a>
+        <a href="ThemeDirections.dc.html" title="themes" style="display: flex; align-items: center; justify-content: {{navJustify}}; gap: 10px; padding: 10px 12px; border-radius: 8px; color: #c7c4bb; font-size: 14px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex-shrink: 0;"><path d="M12 4a8 8 0 1 0 0 16c1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.3-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a4 4 0 0 0 4-4c0-3.9-3.6-6-8-6z"></path><circle cx="8.3" cy="10.5" r="0.9" fill="currentColor" stroke="none"></circle><circle cx="12" cy="8" r="0.9" fill="currentColor" stroke="none"></circle><circle cx="15.5" cy="10.3" r="0.9" fill="currentColor" stroke="none"></circle></svg>
+          <sc-if value="{{expanded}}"><span>themes</span></sc-if>
+        </a>
+      </nav>
+    </div>
+
+    <div style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 48px; display: flex; flex-direction: column; gap: 24px;">
+
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+        <h1 style="margin: 0; font-weight: 700; font-size: 26px;">connections graph</h1>
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <label for="nodeSearch" style="font-size: 11px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">search a node</label>
+          <input id="nodeSearch" type="search" placeholder="author, nationality or style" style="box-sizing: border-box; width: 240px; background: #242830; border: 1px solid #2d323c; border-radius: 8px; padding: 8px 12px; color: #e9e6df; font-size: 13px; font-family: inherit;">
+        </div>
+      </div>
+
+      <div style="position: relative; flex: 1 1 auto; min-height: 640px; background: #1a1c22; border: 1px solid #2d323c; border-radius: 12px; overflow: hidden;">
+
+        <svg viewBox="0 0 1100 640" role="img" aria-label="network of authors connected by nationality and literary style" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+          <line x1="320" y1="180" x2="180" y2="260" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="320" y1="180" x2="420" y2="220" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="320" y1="180" x2="560" y2="320" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="520" y1="120" x2="560" y2="60" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="520" y1="120" x2="640" y2="80" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="520" y1="120" x2="420" y2="220" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="680" y1="200" x2="760" y2="120" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="680" y1="200" x2="420" y2="220" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="420" y1="340" x2="120" y2="460" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="420" y1="340" x2="560" y2="320" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="760" y1="320" x2="760" y2="120" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="760" y1="320" x2="640" y2="80" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="760" y1="320" x2="820" y2="220" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="900" y1="160" x2="980" y2="280" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="900" y1="160" x2="820" y2="220" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="860" y1="420" x2="980" y2="280" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="860" y1="420" x2="820" y2="220" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="200" y1="380" x2="120" y2="460" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="200" y1="380" x2="420" y2="220" stroke="#343945" stroke-width="1.2"></line>
+          <line x1="200" y1="380" x2="560" y2="320" stroke="#343945" stroke-width="1.2"></line>
+
+          <circle cx="180" cy="260" r="11" fill="#1a1c22" stroke="#5a9e8f" stroke-width="2.5"></circle>
+          <text x="196" y="264" font-size="11" fill="#c7c4bb">Russia</text>
+          <circle cx="560" cy="60" r="11" fill="#1a1c22" stroke="#5a9e8f" stroke-width="2.5"></circle>
+          <text x="576" y="64" font-size="11" fill="#c7c4bb">France</text>
+          <circle cx="760" cy="120" r="11" fill="#1a1c22" stroke="#5a9e8f" stroke-width="2.5"></circle>
+          <text x="776" y="124" font-size="11" fill="#c7c4bb">Czechoslovakia</text>
+          <circle cx="120" cy="460" r="11" fill="#1a1c22" stroke="#5a9e8f" stroke-width="2.5"></circle>
+          <text x="90" y="484" font-size="11" fill="#c7c4bb">Germany</text>
+          <circle cx="980" cy="280" r="11" fill="#1a1c22" stroke="#5a9e8f" stroke-width="2.5"></circle>
+          <text x="950" y="304" font-size="11" fill="#c7c4bb">Japan</text>
+
+          <circle cx="420" cy="220" r="12" fill="#1a1c22" stroke="#8a7bd1" stroke-width="2.5" stroke-dasharray="3 3"></circle>
+          <text x="400" y="250" font-size="11" fill="#c7c4bb">existentialism</text>
+          <circle cx="560" cy="320" r="12" fill="#1a1c22" stroke="#8a7bd1" stroke-width="2.5" stroke-dasharray="3 3"></circle>
+          <text x="536" y="350" font-size="11" fill="#c7c4bb">philosophical fiction</text>
+          <circle cx="640" cy="80" r="12" fill="#1a1c22" stroke="#8a7bd1" stroke-width="2.5" stroke-dasharray="3 3"></circle>
+          <text x="634" y="56" font-size="11" fill="#c7c4bb">absurdism</text>
+          <circle cx="820" cy="220" r="12" fill="#1a1c22" stroke="#8a7bd1" stroke-width="2.5" stroke-dasharray="3 3"></circle>
+          <text x="814" y="256" font-size="11" fill="#c7c4bb">modernism</text>
+
+          <circle cx="320" cy="180" r="16" fill="{{accent}}" stroke="#15171c" stroke-width="2"></circle>
+          <text x="300" y="164" font-size="12" font-weight="600" fill="#e9e6df">Dostoevsky</text>
+          <circle cx="520" cy="120" r="14" fill="{{accent}}" stroke="#15171c" stroke-width="2"></circle>
+          <text x="500" y="104" font-size="12" font-weight="600" fill="#e9e6df">Camus</text>
+          <circle cx="680" cy="200" r="13" fill="{{accent}}" stroke="#15171c" stroke-width="2"></circle>
+          <text x="660" y="190" font-size="12" font-weight="600" fill="#e9e6df">Kundera</text>
+          <circle cx="420" cy="340" r="13" fill="{{accent}}" stroke="#15171c" stroke-width="2"></circle>
+          <text x="400" y="364" font-size="12" font-weight="600" fill="#e9e6df">Hesse</text>
+          <circle cx="760" cy="320" r="13" fill="{{accent}}" stroke="#15171c" stroke-width="2"></circle>
+          <text x="740" y="344" font-size="12" font-weight="600" fill="#e9e6df">Kafka</text>
+          <circle cx="900" cy="160" r="12" fill="{{accent}}" stroke="#15171c" stroke-width="2"></circle>
+          <text x="880" y="144" font-size="12" font-weight="600" fill="#e9e6df">Ishiguro</text>
+          <circle cx="860" cy="420" r="12" fill="{{accent}}" stroke="#15171c" stroke-width="2"></circle>
+          <text x="840" y="444" font-size="12" font-weight="600" fill="#e9e6df">Murakami</text>
+          <circle cx="200" cy="380" r="13" fill="{{accent}}" stroke="#15171c" stroke-width="2"></circle>
+          <text x="130" y="374" font-size="12" font-weight="600" fill="#e9e6df">Nietzsche</text>
+        </svg>
+
+        <div style="position: absolute; top: 16px; left: 16px; display: flex; gap: 16px; background: #1a1c2280; backdrop-filter: blur(6px); padding: 8px 14px; border-radius: 8px; border: 1px solid #2d323c;">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #c7c4bb;"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {{accent}}; display: inline-block;"></span>author</span>
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #c7c4bb;"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid #5a9e8f; box-sizing: border-box; display: inline-block;"></span>nationality</span>
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #c7c4bb;"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; border: 2px dashed #8a7bd1; box-sizing: border-box; display: inline-block;"></span>style</span>
+        </div>
+
+        <div style="position: absolute; top: 16px; right: 16px; width: 220px; background: #1c1f26; border: 1px solid #2d323c; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 11px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">selected node</span>
+          <strong style="font-size: 15px;">Fyodor Dostoevsky</strong>
+          <span style="font-size: 12px; color: #c7c4bb;">Russia &middot; philosophical fiction, existentialism</span>
+          <span style="font-size: 12px; color: #83817a;">3 books in your library</span>
+        </div>
+
+        <div style="position: absolute; bottom: 16px; right: 16px; display: flex; background: #1c1f26; border: 1px solid #2d323c; border-radius: 999px; overflow: hidden;">
+          <button type="button" aria-label="zoom out" style="width: 36px; height: 36px; background: none; border: none; color: #e9e6df; font-size: 16px; cursor: pointer;">&minus;</button>
+          <div style="width: 1px; background: #2d323c;"></div>
+          <button type="button" aria-label="zoom in" style="width: 36px; height: 36px; background: none; border: none; color: #e9e6df; font-size: 16px; cursor: pointer;">&plus;</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{settingsOpen}}">
+    <div style="position: fixed; inset: 0; background: rgba(10,11,14,0.55); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 60; padding: 40px; box-sizing: border-box;">
+      <div style="width: 100%; max-width: 420px; background: #1c1f26; border: 1px solid #2d323c; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <strong style="font-size: 16px;">settings</strong>
+          <button type="button" onClick="{{closeSettings}}" aria-label="close" style="background: none; border: none; color: #83817a; font-size: 16px; cursor: pointer;">&#x2715;</button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <label for="userName" style="font-size: 11px; color: #83817a; text-transform: uppercase; letter-spacing: 0.04em;">your name (optional)</label>
+          <input id="userName" type="text" value="{{userNameValue}}" onChange="{{updateName}}" placeholder="anonymous" style="box-sizing: border-box; width: 100%; background: #15171c; border: 1px solid #2d323c; border-radius: 6px; padding: 9px 12px; color: #e9e6df; font-size: 13px; font-family: inherit;">
+        </div>
+        <div style="border-top: 1px solid #2d323c; padding-top: 16px; display: flex; flex-direction: column; gap: 10px;">
+          <button type="button" disabled style="text-align: left; background: none; border: 1px solid #2d323c; border-radius: 8px; padding: 9px 14px; font-size: 13px; color: #565a63; cursor: not-allowed; font-family: inherit;">export workspace</button>
+          <button type="button" disabled style="text-align: left; background: none; border: 1px solid #2d323c; border-radius: 8px; padding: 9px 14px; font-size: 13px; color: #565a63; cursor: not-allowed; font-family: inherit;">import workspace</button>
+          <button type="button" disabled style="text-align: left; background: none; border: 1px solid #2d323c; border-radius: 8px; padding: 9px 14px; font-size: 13px; color: #565a63; cursor: not-allowed; font-family: inherit;">export to markdown</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#cf8a5f","options":["#cf8a5f","#5a9e8f","#8a7bd1","#c9a227"]}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#cf8a5f';
+    const collapsed = this.state.collapsed === true;
+    const expanded = !collapsed;
+    const sidebarWidth = collapsed ? '72px' : '240px';
+    const sidebarPadding = collapsed ? '24px 16px' : '32px 24px';
+    const navJustify = collapsed ? 'center' : 'flex-start';
+    const collapseLabel = collapsed ? 'expand sidebar' : 'collapse sidebar';
+    const collapseIconTransform = collapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+    const toggleCollapse = () => this.setState({ collapsed: !collapsed });
+
+    const userNameValue = this.state.userName || '';
+    const updateName = (e) => this.setState({ userName: e.target.value });
+    const displayName = userNameValue.trim() ? userNameValue.trim() : 'Anonymous';
+    const initial = displayName.charAt(0).toUpperCase();
+    const settingsOpen = this.state.settingsOpen === true;
+    const openSettings = () => this.setState({ settingsOpen: true });
+    const closeSettings = () => this.setState({ settingsOpen: false });
+
+    if (this._greetingKind === undefined) {
+      this._eggs = ['how did you get in here', 'less reading, more partying'];
+      this._softTemplates = ['What are you reading today, {name}?', 'Back for more, {name}?', 'Ready to pick up where you left off, {name}?'];
+      this._specificTemplates = ['So... did you finish The Unbearable Lightness of Being?', "Yeah, I wasn't a fan of The Trial either."];
+      const r = Math.random();
+      if (r < 0.01) { this._greetingKind = 'egg'; this._greetingIdx = Math.floor(Math.random() * this._eggs.length); }
+      else if (r < 0.5) { this._greetingKind = 'time'; }
+      else if (r < 0.8) { this._greetingKind = 'soft'; this._greetingIdx = Math.floor(Math.random() * this._softTemplates.length); }
+      else { this._greetingKind = 'specific'; this._greetingIdx = Math.floor(Math.random() * this._specificTemplates.length); }
+    }
+    const hour = new Date().getHours();
+    const period = hour < 12 ? 'morning' : (hour < 18 ? 'afternoon' : 'evening');
+    let greetingText;
+    if (this._greetingKind === 'egg') { greetingText = this._eggs[this._greetingIdx]; }
+    else if (this._greetingKind === 'time') { greetingText = 'Good ' + period + ', ' + displayName + '!'; }
+    else if (this._greetingKind === 'soft') { greetingText = this._softTemplates[this._greetingIdx].replace('{name}', displayName); }
+    else { greetingText = this._specificTemplates[this._greetingIdx]; }
+
+    return {
+      accent, collapsed, expanded, sidebarWidth, sidebarPadding, navJustify, collapseLabel, collapseIconTransform, toggleCollapse,
+      userNameValue, updateName, displayName, initial, settingsOpen, openSettings, closeSettings, greetingText
+    };
+  }
+}
+</script>
+</body>
+</html>

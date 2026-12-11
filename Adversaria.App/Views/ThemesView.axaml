@@ -1,0 +1,190 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Adversaria.App.ViewModels"
+    xmlns:ctl="using:Adversaria.App.Controls"
+    x:Class="Adversaria.App.Views.ThemesView"
+    x:DataType="vm:ThemesViewModel"
+>
+    <ScrollViewer>
+        <StackPanel Margin="48" Spacing="32">
+            <StackPanel Spacing="6">
+                <TextBlock Text="themes" Classes="h1" />
+                <TextBlock
+                    Text="the same library, in three looks. your choice is saved in this workspace."
+                    Classes="muted"
+                    FontSize="15.5"
+                />
+            </StackPanel>
+
+            <ItemsControl ItemsSource="{Binding Themes}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ctl:ResponsiveGrid MinItemWidth="380" Spacing="32" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ThemeChoiceViewModel">
+                        <Button
+                            Classes="link"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch"
+                            VerticalAlignment="Top"
+                            Command="{Binding SelectCommand}"
+                        >
+                            <StackPanel Spacing="14">
+                                <!-- A miniature book card drawn in the theme's own palette -->
+                                <Border
+                                    Padding="16"
+                                    ClipToBounds="True"
+                                    CornerRadius="{Binding Palette.CardRadius}"
+                                    Background="{Binding Palette.Backdrop}"
+                                    BorderThickness="2"
+                                    BorderBrush="Transparent"
+                                    Classes.selected="{Binding IsActive}"
+                                >
+                                    <Border
+                                        Padding="24"
+                                        CornerRadius="{Binding Palette.CardRadius}"
+                                        Background="{Binding Palette.Card}"
+                                        BorderBrush="{Binding Palette.Line}"
+                                        BorderThickness="1"
+                                    >
+                                        <StackPanel Spacing="20">
+                                            <Grid
+                                                ColumnDefinitions="Auto,Auto,Auto,*"
+                                                ColumnSpacing="10"
+                                            >
+                                                <Ellipse
+                                                    Width="8"
+                                                    Height="8"
+                                                    Fill="{Binding Accent}"
+                                                />
+                                                <Ellipse
+                                                    Grid.Column="1"
+                                                    Width="8"
+                                                    Height="8"
+                                                    Fill="{Binding Palette.Line}"
+                                                />
+                                                <Ellipse
+                                                    Grid.Column="2"
+                                                    Width="8"
+                                                    Height="8"
+                                                    Fill="{Binding Palette.Line}"
+                                                />
+                                                <Border
+                                                    Grid.Column="3"
+                                                    Width="96"
+                                                    Height="22"
+                                                    HorizontalAlignment="Right"
+                                                    CornerRadius="{Binding Palette.ControlRadius}"
+                                                    Background="{Binding Palette.Input}"
+                                                    BorderBrush="{Binding Palette.Line}"
+                                                    BorderThickness="1"
+                                                />
+                                            </Grid>
+                                            <StackPanel Orientation="Horizontal" Spacing="14">
+                                                <Border
+                                                    Width="52"
+                                                    Height="78"
+                                                    CornerRadius="{Binding Palette.ControlRadius}"
+                                                    BorderBrush="{Binding Palette.Line}"
+                                                    BorderThickness="1"
+                                                    Background="{Binding Accent}"
+                                                    Opacity="0.55"
+                                                />
+                                                <StackPanel Spacing="4" VerticalAlignment="Center">
+                                                    <TextBlock
+                                                        Text="Crime and Punishment"
+                                                        FontSize="14.5"
+                                                        FontWeight="Bold"
+                                                        FontFamily="{Binding Palette.TitleFont}"
+                                                        Foreground="{Binding Palette.Text}"
+                                                    />
+                                                    <TextBlock
+                                                        Text="Dostoevsky"
+                                                        FontSize="12.5"
+                                                        Foreground="{Binding Palette.Muted}"
+                                                    />
+                                                    <Border
+                                                        HorizontalAlignment="Left"
+                                                        Padding="8,2"
+                                                        CornerRadius="{Binding Palette.PillRadius}"
+                                                        Background="{Binding Palette.Input}"
+                                                        BorderBrush="{Binding Palette.Line}"
+                                                        BorderThickness="1"
+                                                    >
+                                                        <TextBlock
+                                                            Text="philosophical fiction"
+                                                            FontSize="11.5"
+                                                            Classes="mono"
+                                                            Foreground="{Binding Palette.Text}"
+                                                        />
+                                                    </Border>
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <Border
+                                                HorizontalAlignment="Left"
+                                                Padding="16,10"
+                                                CornerRadius="{Binding Palette.ControlRadius}"
+                                                Background="{Binding Accent}"
+                                            >
+                                                <TextBlock
+                                                    Text="+ new book"
+                                                    FontSize="14.5"
+                                                    FontWeight="Bold"
+                                                    FontFamily="{Binding Palette.ButtonFont}"
+                                                    Foreground="{Binding Palette.OnAccent}"
+                                                />
+                                            </Border>
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+                                <StackPanel
+                                    Orientation="Horizontal"
+                                    Spacing="8"
+                                    HorizontalAlignment="Center"
+                                >
+                                    <TextBlock
+                                        Text="{Binding DisplayName}"
+                                        FontSize="14.5"
+                                        Foreground="{DynamicResource TextSoftBrush}"
+                                    />
+                                    <TextBlock
+                                        Text="&#8226; in use"
+                                        FontSize="14.5"
+                                        Foreground="{DynamicResource AccentBrush}"
+                                        IsVisible="{Binding IsActive}"
+                                    />
+                                </StackPanel>
+                            </StackPanel>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <StackPanel Spacing="12">
+                <TextBlock Text="ACCENT COLOUR" Classes="label" />
+                <ItemsControl ItemsSource="{Binding Accents}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="12" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:AccentChoiceViewModel">
+                            <Button
+                                Classes="swatch"
+                                Classes.active="{Binding IsActive}"
+                                Command="{Binding SelectCommand}"
+                                ToolTip.Tip="{Binding Hex}"
+                            >
+                                <Ellipse Width="22" Height="22" Fill="{Binding Brush}" />
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,384 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Adversaria.App.ViewModels"
+    xmlns:ctl="using:Adversaria.App.Controls"
+    xmlns:conv="using:Adversaria.App.Converters"
+    x:Class="Adversaria.App.Views.AnnotationModalView"
+    x:DataType="vm:AnnotationModalViewModel"
+>
+    <Grid Name="Scrim" Background="{DynamicResource ScrimBrush}">
+        <Panel MaxWidth="720" Margin="40" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+            <ctl:GlassBackdrop CornerRadius="{DynamicResource RadiusXl}" />
+            <Border Classes="dialog">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="16" Margin="0,0,6,0">
+                        <!-- Header -->
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                            <StackPanel
+                                Orientation="Horizontal"
+                                Spacing="10"
+                                VerticalAlignment="Center"
+                            >
+                                <Border
+                                    BorderBrush="{DynamicResource LabelChipBorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="{DynamicResource RadiusPill}"
+                                    Padding="8,2"
+                                    VerticalAlignment="Center"
+                                >
+                                    <TextBlock
+                                        Text="{Binding Label, Converter={x:Static conv:UpperCaseConverter.Instance}}"
+                                        FontSize="11.5"
+                                        LetterSpacing="0.3"
+                                        Foreground="{DynamicResource LabelChipTextBrush}"
+                                    />
+                                </Border>
+                                <TextBlock
+                                    Text="{Binding Title}"
+                                    FontSize="19"
+                                    FontWeight="Bold"
+                                    IsVisible="{Binding HasTitle}"
+                                    TextWrapping="Wrap"
+                                />
+                            </StackPanel>
+                            <StackPanel
+                                Grid.Column="1"
+                                Orientation="Horizontal"
+                                Spacing="6"
+                                VerticalAlignment="Top"
+                            >
+                                <Button
+                                    Classes="icon"
+                                    Width="28"
+                                    Height="28"
+                                    ToolTip.Tip="edit"
+                                    Command="{Binding StartEditCommand}"
+                                >
+                                    <ctl:Icon
+                                        Classes="ico-sm"
+                                        Data="{StaticResource IconPencil}"
+                                        Stroke="{Binding $parent[Button].Foreground}"
+                                    />
+                                </Button>
+                                <Button
+                                    Classes="icon"
+                                    Width="28"
+                                    Height="28"
+                                    ToolTip.Tip="delete"
+                                    Command="{Binding AskDeleteCommand}"
+                                >
+                                    <ctl:Icon
+                                        Classes="ico-sm"
+                                        Data="{StaticResource IconTrash}"
+                                        Stroke="{Binding $parent[Button].Foreground}"
+                                    />
+                                </Button>
+                                <Button
+                                    Classes="link"
+                                    Width="28"
+                                    Height="28"
+                                    ToolTip.Tip="close"
+                                    Foreground="{DynamicResource TextDimBrush}"
+                                    Command="{Binding CloseCommand}"
+                                >
+                                    <ctl:Icon
+                                        Classes="ico-sm"
+                                        Data="{StaticResource IconClose}"
+                                        Stroke="{Binding $parent[Button].Foreground}"
+                                    />
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Delete confirmation -->
+                        <Border
+                            Classes="card"
+                            Padding="14"
+                            IsVisible="{Binding IsConfirmingDelete}"
+                        >
+                            <StackPanel Spacing="10">
+                                <TextBlock
+                                    Text="delete this annotation and its notes? this can't be undone."
+                                    TextWrapping="Wrap"
+                                    FontSize="14.5"
+                                />
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button
+                                        Classes="danger"
+                                        Content="delete"
+                                        Command="{Binding ConfirmDeleteCommand}"
+                                    />
+                                    <Button
+                                        Classes="ghost"
+                                        Padding="14,7"
+                                        Content="cancel"
+                                        Command="{Binding CancelDeleteCommand}"
+                                    />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock
+                                Text="{Binding PageText}"
+                                Classes="dim mono"
+                                FontSize="12.5"
+                                IsVisible="{Binding HasPage}"
+                            />
+                            <TextBlock Text="{Binding DateText}" Classes="dim" FontSize="12.5" />
+                        </StackPanel>
+
+                        <!-- View mode -->
+                        <StackPanel Spacing="14" IsVisible="{Binding IsViewing}">
+                            <TextBlock
+                                Text="{Binding Note}"
+                                TextWrapping="Wrap"
+                                FontSize="15.5"
+                                LineHeight="22"
+                                Foreground="{DynamicResource NoteTextBrush}"
+                                IsVisible="{Binding HasNote}"
+                            />
+                            <Border
+                                BorderBrush="{DynamicResource AccentBrush}"
+                                BorderThickness="3,0,0,0"
+                                Padding="12,0,0,0"
+                                IsVisible="{Binding HasQuote}"
+                            >
+                                <TextBlock
+                                    Text="{Binding Quote, StringFormat='“{0}”'}"
+                                    TextWrapping="Wrap"
+                                    FontSize="15.5"
+                                    LineHeight="22"
+                                    FontStyle="Italic"
+                                    Foreground="{DynamicResource NoteTextBrush}"
+                                />
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Edit mode -->
+                        <StackPanel Spacing="10" IsVisible="{Binding IsEditing}">
+                            <Grid ColumnDefinitions="2*,12,*,12,90">
+                                <StackPanel Grid.Column="0" Spacing="4">
+                                    <TextBlock Text="TITLE" Classes="label-sm" />
+                                    <TextBox Classes="deep" Text="{Binding EditTitle}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Spacing="4">
+                                    <TextBlock Text="LABEL" Classes="label-sm" />
+                                    <TextBox Classes="deep" Text="{Binding EditLabel}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="4" Spacing="4">
+                                    <TextBlock Text="PAGE" Classes="label-sm" />
+                                    <TextBox Classes="deep mono" Text="{Binding EditPage}" />
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock Text="NOTE" Classes="label-sm" />
+                            <TextBox
+                                Classes="deep"
+                                Text="{Binding EditNote}"
+                                AcceptsReturn="True"
+                                TextWrapping="Wrap"
+                                MinHeight="72"
+                            />
+                            <TextBlock Text="QUOTE" Classes="label-sm" />
+                            <TextBox
+                                Classes="deep"
+                                Text="{Binding EditQuote}"
+                                AcceptsReturn="True"
+                                TextWrapping="Wrap"
+                                MinHeight="52"
+                                FontStyle="Italic"
+                            />
+                            <StackPanel
+                                Orientation="Horizontal"
+                                Spacing="8"
+                                HorizontalAlignment="Right"
+                            >
+                                <Button
+                                    Classes="ghost"
+                                    Padding="14,8"
+                                    Content="cancel"
+                                    Command="{Binding CancelEditCommand}"
+                                />
+                                <Button
+                                    Classes="primary"
+                                    Padding="16,8"
+                                    Content="save"
+                                    IsEnabled="{Binding CanSaveEdit}"
+                                    Command="{Binding SaveEditCommand}"
+                                />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Replies -->
+                        <Border
+                            BorderBrush="{DynamicResource LineBrush}"
+                            BorderThickness="0,1,0,0"
+                            Padding="0,16,0,0"
+                        >
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="NOTES ON THIS NOTE" Classes="label" />
+                                <ItemsControl ItemsSource="{Binding Replies}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ReplyViewModel">
+                                            <Border
+                                                Background="{DynamicResource InputDeepBrush}"
+                                                BorderBrush="{DynamicResource LineBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="8"
+                                                Padding="14,12"
+                                                Margin="0,0,0,10"
+                                            >
+                                                <StackPanel Spacing="8">
+                                                    <Grid
+                                                        ColumnDefinitions="*,Auto"
+                                                        ColumnSpacing="8"
+                                                    >
+                                                        <Border
+                                                            HorizontalAlignment="Left"
+                                                            VerticalAlignment="Center"
+                                                            IsVisible="{Binding HasLabel}"
+                                                            BorderBrush="{DynamicResource LabelChipBorderBrush}"
+                                                            BorderThickness="1"
+                                                            CornerRadius="{DynamicResource RadiusPill}"
+                                                            Padding="8,2"
+                                                        >
+                                                            <TextBlock
+                                                                Text="{Binding Label}"
+                                                                FontSize="12.5"
+                                                                Foreground="{DynamicResource LabelChipTextBrush}"
+                                                            />
+                                                        </Border>
+                                                        <StackPanel
+                                                            Grid.Column="1"
+                                                            Orientation="Horizontal"
+                                                            Spacing="6"
+                                                            IsVisible="{Binding IsViewing}"
+                                                        >
+                                                            <Button
+                                                                Classes="icon"
+                                                                ToolTip.Tip="edit this note"
+                                                                Command="{Binding StartEditCommand}"
+                                                            >
+                                                                <ctl:Icon
+                                                                    Classes="ico-sm"
+                                                                    Data="{StaticResource IconPencil}"
+                                                                    Stroke="{Binding $parent[Button].Foreground}"
+                                                                />
+                                                            </Button>
+                                                            <Button
+                                                                Classes="icon"
+                                                                ToolTip.Tip="delete this note"
+                                                                Command="{Binding AskDeleteCommand}"
+                                                            >
+                                                                <ctl:Icon
+                                                                    Classes="ico-sm"
+                                                                    Data="{StaticResource IconTrash}"
+                                                                    Stroke="{Binding $parent[Button].Foreground}"
+                                                                />
+                                                            </Button>
+                                                        </StackPanel>
+                                                    </Grid>
+
+                                                    <TextBlock
+                                                        Text="{Binding Text}"
+                                                        TextWrapping="Wrap"
+                                                        FontSize="17"
+                                                        LineHeight="22"
+                                                        Foreground="{DynamicResource NoteTextBrush}"
+                                                        IsVisible="{Binding IsViewing}"
+                                                    />
+
+                                                    <StackPanel
+                                                        Spacing="8"
+                                                        IsVisible="{Binding IsEditing}"
+                                                    >
+                                                        <TextBox
+                                                            Classes="deep"
+                                                            Text="{Binding EditText}"
+                                                            AcceptsReturn="True"
+                                                            TextWrapping="Wrap"
+                                                            MinHeight="72"
+                                                        />
+                                                        <StackPanel
+                                                            Orientation="Horizontal"
+                                                            Spacing="8"
+                                                            HorizontalAlignment="Right"
+                                                        >
+                                                            <Button
+                                                                Classes="ghost"
+                                                                Padding="14,8"
+                                                                Content="cancel"
+                                                                Command="{Binding CancelEditCommand}"
+                                                            />
+                                                            <Button
+                                                                Classes="primary"
+                                                                Padding="16,8"
+                                                                Content="save"
+                                                                IsEnabled="{Binding CanSaveEdit}"
+                                                                Command="{Binding SaveEditCommand}"
+                                                            />
+                                                        </StackPanel>
+                                                    </StackPanel>
+
+                                                    <StackPanel
+                                                        Spacing="8"
+                                                        IsVisible="{Binding IsConfirmingDelete}"
+                                                    >
+                                                        <TextBlock
+                                                            Text="delete this note? this cannot be undone."
+                                                            FontSize="15.5"
+                                                            TextWrapping="Wrap"
+                                                        />
+                                                        <StackPanel
+                                                            Orientation="Horizontal"
+                                                            Spacing="8"
+                                                        >
+                                                            <Button
+                                                                Classes="danger"
+                                                                Content="delete"
+                                                                Command="{Binding ConfirmDeleteCommand}"
+                                                            />
+                                                            <Button
+                                                                Classes="ghost"
+                                                                Padding="14,8"
+                                                                Content="cancel"
+                                                                Command="{Binding CancelDeleteCommand}"
+                                                            />
+                                                        </StackPanel>
+                                                    </StackPanel>
+
+                                                    <TextBlock
+                                                        Text="{Binding DateText}"
+                                                        FontSize="12.5"
+                                                        Classes="dim"
+                                                    />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBox
+                                    Classes="deep"
+                                    Text="{Binding NewReply}"
+                                    AcceptsReturn="True"
+                                    TextWrapping="Wrap"
+                                    MinHeight="52"
+                                    PlaceholderText="add a note on this note"
+                                />
+                                <Button
+                                    Classes="primary"
+                                    HorizontalAlignment="Right"
+                                    Padding="14,7"
+                                    FontSize="13.5"
+                                    Content="add"
+                                    Command="{Binding AddReplyCommand}"
+                                />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Panel>
+    </Grid>
+</UserControl>

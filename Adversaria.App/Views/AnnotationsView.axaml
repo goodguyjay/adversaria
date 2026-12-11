@@ -1,0 +1,242 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Adversaria.App.ViewModels"
+    xmlns:conv="using:Adversaria.App.Converters"
+    x:Class="Adversaria.App.Views.AnnotationsView"
+    x:DataType="vm:AnnotationsViewModel"
+>
+    <StackPanel Spacing="18">
+        <Button
+            HorizontalAlignment="Left"
+            Padding="16,9"
+            FontSize="14.5"
+            FontWeight="SemiBold"
+            Classes.primary="{Binding !IsComposerOpen}"
+            Classes.ghost="{Binding IsComposerOpen}"
+            Content="{Binding ComposerButtonText}"
+            Command="{Binding ToggleComposerCommand}"
+        />
+
+        <!-- Composer -->
+        <Border Classes="card" Padding="16" IsVisible="{Binding IsComposerOpen}">
+            <StackPanel Spacing="10">
+                <Grid ColumnDefinitions="2*,12,*,12,90">
+                    <StackPanel Grid.Column="0" Spacing="4">
+                        <TextBlock Text="TITLE (OPTIONAL)" Classes="label-sm" />
+                        <TextBox
+                            Classes="deep"
+                            Text="{Binding Title}"
+                            PlaceholderText="e.g. Raskolnikov's rationalization"
+                        />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="4">
+                        <TextBlock Text="LABEL" Classes="label-sm" />
+                        <TextBox
+                            Classes="deep"
+                            Text="{Binding Label}"
+                            PlaceholderText="insight, quote..."
+                        />
+                    </StackPanel>
+                    <StackPanel Grid.Column="4" Spacing="4">
+                        <TextBlock Text="PAGE" Classes="label-sm" />
+                        <TextBox Classes="deep mono" Text="{Binding Page}" PlaceholderText="p." />
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock
+                        Text="suggested labels:"
+                        FontSize="11.5"
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource TextFaintBrush}"
+                    />
+                    <ItemsControl ItemsSource="{Binding Suggestions}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="6" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:LabelSuggestionViewModel">
+                                <Button
+                                    Classes="chip"
+                                    Padding="8,2"
+                                    FontSize="11.5"
+                                    Content="{Binding Label}"
+                                    Command="{Binding PickCommand}"
+                                />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="NOTE" Classes="label-sm" />
+                    <TextBox
+                        Classes="deep"
+                        Text="{Binding Note}"
+                        AcceptsReturn="True"
+                        TextWrapping="Wrap"
+                        MinHeight="72"
+                        PlaceholderText="what caught your attention here?"
+                    />
+                </StackPanel>
+                <StackPanel Spacing="4">
+                    <TextBlock Text="QUOTE (OPTIONAL)" Classes="label-sm" />
+                    <TextBox
+                        Classes="deep"
+                        Text="{Binding Quote}"
+                        AcceptsReturn="True"
+                        TextWrapping="Wrap"
+                        MinHeight="52"
+                        FontStyle="Italic"
+                        PlaceholderText="paste the exact line, if any"
+                    />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                    <Button
+                        Classes="ghost"
+                        Content="cancel"
+                        Command="{Binding CancelComposerCommand}"
+                    />
+                    <Button
+                        Classes="primary"
+                        Content="save"
+                        Padding="18,9"
+                        IsEnabled="{Binding CanSave}"
+                        Command="{Binding SaveCommand}"
+                    />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Search -->
+        <StackPanel Spacing="4">
+            <TextBlock Text="SEARCH ANNOTATIONS" Classes="label" />
+            <TextBox Text="{Binding SearchText}" PlaceholderText="label, text or title" />
+        </StackPanel>
+
+        <!-- Scrollable list with a fade hint at the bottom -->
+        <Grid>
+            <ScrollViewer Name="ListScroll" MaxHeight="340" VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Items}" Margin="0,0,4,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:AnnotationItemViewModel">
+                            <Button
+                                Classes="link"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch"
+                                Margin="0,0,0,12"
+                                Command="{Binding OpenCommand}"
+                            >
+                                <Border Classes="card" Padding="16,14">
+                                    <StackPanel Spacing="8">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <Border
+                                                    BorderBrush="{DynamicResource LabelChipBorderBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="{DynamicResource RadiusPill}"
+                                                    Padding="8,2"
+                                                    VerticalAlignment="Center"
+                                                >
+                                                    <TextBlock
+                                                        Text="{Binding Label, Converter={x:Static conv:UpperCaseConverter.Instance}}"
+                                                        FontSize="11.5"
+                                                        LetterSpacing="0.3"
+                                                        Foreground="{DynamicResource LabelChipTextBrush}"
+                                                    />
+                                                </Border>
+                                                <TextBlock
+                                                    Text="{Binding Title}"
+                                                    FontWeight="Bold"
+                                                    FontSize="14.5"
+                                                    IsVisible="{Binding HasTitle}"
+                                                    TextTrimming="CharacterEllipsis"
+                                                    VerticalAlignment="Center"
+                                                />
+                                            </StackPanel>
+                                            <StackPanel
+                                                Grid.Column="1"
+                                                Orientation="Horizontal"
+                                                Spacing="10"
+                                            >
+                                                <TextBlock
+                                                    Text="{Binding PageText}"
+                                                    Classes="dim mono"
+                                                    FontSize="12.5"
+                                                    IsVisible="{Binding HasPage}"
+                                                />
+                                                <TextBlock
+                                                    Text="{Binding DateText}"
+                                                    Classes="dim"
+                                                    FontSize="12.5"
+                                                />
+                                            </StackPanel>
+                                        </Grid>
+                                        <TextBlock
+                                            Text="{Binding Note}"
+                                            TextWrapping="Wrap"
+                                            FontSize="14.5"
+                                            LineHeight="21"
+                                            Foreground="{DynamicResource NoteTextBrush}"
+                                            IsVisible="{Binding HasNote}"
+                                        />
+                                        <Border
+                                            BorderBrush="{DynamicResource AccentBrush}"
+                                            BorderThickness="3,0,0,0"
+                                            Padding="12,0,0,0"
+                                            IsVisible="{Binding HasQuote}"
+                                        >
+                                            <TextBlock
+                                                Text="{Binding Quote, StringFormat='“{0}”'}"
+                                                TextWrapping="Wrap"
+                                                FontSize="14.5"
+                                                LineHeight="21"
+                                                FontStyle="Italic"
+                                                Foreground="{DynamicResource NoteTextBrush}"
+                                            />
+                                        </Border>
+                                        <TextBlock
+                                            Text="{Binding ReplySummary}"
+                                            FontSize="12.5"
+                                            Classes="dim"
+                                            IsVisible="{Binding HasReplies}"
+                                        />
+                                    </StackPanel>
+                                </Border>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+            <Border
+                VerticalAlignment="Bottom"
+                Height="28"
+                IsHitTestVisible="False"
+                Background="{DynamicResource BgBrush}"
+            >
+                <Border.OpacityMask>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Color="#00000000" Offset="0" />
+                        <GradientStop Color="#E6000000" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.OpacityMask>
+            </Border>
+        </Grid>
+
+        <TextBlock
+            Text="no annotations yet. add the first one above."
+            Classes="muted"
+            FontSize="14.5"
+            IsVisible="{Binding HasNone}"
+        />
+        <TextBlock
+            Text="no annotation matches that search."
+            Classes="muted"
+            FontSize="14.5"
+            IsVisible="{Binding HasNoMatches}"
+        />
+    </StackPanel>
+</UserControl>

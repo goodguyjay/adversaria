@@ -1,0 +1,89 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+>
+    <!-- liquid glass: a colourful backdrop with translucent, softly lit panels. Overlays blur the
+         app's own rendered content through Avalonia's acrylic "digger" material. -->
+    <FontFamily x:Key="UiFont">avares://Adversaria.App/Assets/Fonts#Selawik</FontFamily>
+    <FontFamily x:Key="MonoFont">avares://Adversaria.App/Assets/Fonts#IBM Plex Mono</FontFamily>
+    <FontFamily x:Key="HeadingFont">avares://Adversaria.App/Assets/Fonts#Selawik</FontFamily>
+    <FontFamily x:Key="TitleFont">avares://Adversaria.App/Assets/Fonts#Selawik</FontFamily>
+    <FontFamily x:Key="ButtonFont">avares://Adversaria.App/Assets/Fonts#Selawik</FontFamily>
+    <FontFamily x:Key="ContentControlThemeFontFamily">
+        avares://Adversaria.App/Assets/Fonts#Selawik
+    </FontFamily>
+
+    <!-- Dark enough over the blurred backdrop that dialog text keeps strong contrast. -->
+    <SolidColorBrush x:Key="DialogBrush" Color="#e0111522" />
+    <FontWeight x:Key="NavActiveWeight">SemiBold</FontWeight>
+
+    <x:Boolean x:Key="UsesGlass">True</x:Boolean>
+
+    <LinearGradientBrush x:Key="BgBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#1b3f3a" Offset="0" />
+        <GradientStop Color="#2b2750" Offset="0.5" />
+        <GradientStop Color="#40281f" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="SidebarBrush" Color="#18ffffff" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#1fffffff" />
+    <SolidColorBrush x:Key="InputBrush" Color="#22ffffff" />
+    <SolidColorBrush x:Key="InputDeepBrush" Color="#33000000" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#26ffffff" />
+    <SolidColorBrush x:Key="LineBrush" Color="#38ffffff" />
+    <SolidColorBrush x:Key="LineStrongBrush" Color="#66ffffff" />
+    <SolidColorBrush x:Key="TextBrush" Color="#f5f3ee" />
+    <SolidColorBrush x:Key="TextSoftBrush" Color="#e2dfd8" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#bdbab2" />
+    <SolidColorBrush x:Key="TextDimBrush" Color="#a09d96" />
+    <SolidColorBrush x:Key="TextFaintBrush" Color="#85827c" />
+    <SolidColorBrush x:Key="NoteTextBrush" Color="#efece5" />
+    <SolidColorBrush x:Key="OnAccentBrush" Color="#2b1206" />
+    <SolidColorBrush x:Key="ScrimBrush" Color="#66080a10" />
+    <SolidColorBrush x:Key="NationalityBrush" Color="#7fd1bf" />
+    <SolidColorBrush x:Key="StyleNodeBrush" Color="#b7a6ff" />
+    <SolidColorBrush x:Key="LabelChipBorderBrush" Color="#59ffffff" />
+    <SolidColorBrush x:Key="LabelChipTextBrush" Color="#e2dfd8" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#ff8a78" />
+    <SolidColorBrush x:Key="SidebarEdgeBrush" Color="#38ffffff" />
+
+    <SolidColorBrush x:Key="AccentBrush" Color="#ff9466" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#33ff9466" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#ffa67e" />
+
+    <CornerRadius x:Key="RadiusSm">10</CornerRadius>
+    <CornerRadius x:Key="RadiusMd">12</CornerRadius>
+    <CornerRadius x:Key="RadiusLg">18</CornerRadius>
+    <CornerRadius x:Key="RadiusXl">22</CornerRadius>
+    <CornerRadius x:Key="RadiusPill">999</CornerRadius>
+    <CornerRadius x:Key="RadiusCover">14</CornerRadius>
+
+    <!-- Titlebar: a faint frosted strip over the backdrop with round, translucent caption buttons -->
+    <x:Double x:Key="TitleBarHeight">44</x:Double>
+    <Thickness x:Key="TitleBarPadding">0,0,10,0</Thickness>
+    <SolidColorBrush x:Key="TitleBarBrush" Color="#0fffffff" />
+    <SolidColorBrush x:Key="TitleBarBorderBrush" Color="#22ffffff" />
+    <SolidColorBrush x:Key="TitleBarTextBrush" Color="#e2dfd8" />
+    <SolidColorBrush x:Key="CaptionHoverBrush" Color="#33ffffff" />
+    <SolidColorBrush x:Key="CaptionCloseHoverBrush" Color="#e6ff8a78" />
+    <SolidColorBrush x:Key="CaptionCloseForegroundBrush" Color="#2b0a06" />
+    <x:Double x:Key="CaptionButtonWidth">32</x:Double>
+    <x:Double x:Key="CaptionButtonHeight">32</x:Double>
+    <x:Double x:Key="CaptionButtonSpacing">4</x:Double>
+    <CornerRadius x:Key="CaptionButtonRadius">16</CornerRadius>
+
+    <SolidColorBrush x:Key="TextControlBackground" Color="#22ffffff" />
+    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#2bffffff" />
+    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#2bffffff" />
+    <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#14ffffff" />
+    <SolidColorBrush x:Key="TextControlBorderBrush" Color="#38ffffff" />
+    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#66ffffff" />
+    <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#ff9466" />
+    <SolidColorBrush x:Key="TextControlForeground" Color="#f5f3ee" />
+    <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#f5f3ee" />
+    <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#f5f3ee" />
+    <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#99f5f3ee" />
+    <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#99f5f3ee" />
+    <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#99f5f3ee" />
+    <Thickness x:Key="TextControlBorderThemeThickness">1</Thickness>
+    <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
+</ResourceDictionary>
